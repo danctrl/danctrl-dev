@@ -25,11 +25,10 @@
     width: 300px;
     height: 300px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(5, 150, 105, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.15) 0%, transparent 70%);
     filter: blur(20px);
     pointer-events: none;
     z-index: -1;
-    will-change: opacity, transform;
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
 
@@ -40,13 +39,13 @@
 
   .astronaut-img {
     position: relative;
-    filter: drop-shadow(0 0 10px rgba(5, 150, 105, 0.25));
+    filter: drop-shadow(0 0 10px rgb(from var(--color-accent) r g b / 0.25));
     will-change: transform;
     transition: filter 0.5s ease;
   }
 
   #astronaut.hovered .astronaut-img {
-    filter: drop-shadow(0 0 30px rgba(5, 150, 105, 0.35));
+    filter: drop-shadow(0 0 30px rgb(from var(--color-accent) r g b / 0.35));
   }
 </style>
 
@@ -55,7 +54,10 @@
   const img = astronaut?.querySelector<HTMLElement>(".astronaut-img");
   const glow = astronaut?.querySelector<HTMLElement>(".astronaut-glow");
 
-  if (astronaut && img && glow) {
+  // Decorative mascot (aria-hidden): stays hidden when motion is reduced.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (astronaut && img && glow && !reduceMotion) {
     const astro = astronaut!;
     const astroImg = img!;
     const astroGlow = glow!;

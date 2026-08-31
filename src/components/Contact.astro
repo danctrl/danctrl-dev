@@ -11,7 +11,7 @@
 
       <!-- Form view -->
       <div id="contact-form-view">
-        <h2 class="mb-3 text-center font-mono text-xl font-bold text-[#1a1a1a] sm:text-2xl dark:text-white">
+        <h2 class="mb-3 text-center font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">
           Get in Touch
         </h2>
         <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
@@ -32,7 +32,7 @@
               minlength="2"
               autocomplete="name"
               placeholder="Your name"
-              class="contact-input w-full rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-[#1a1a1a] placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
+              class="contact-input w-full rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-ink placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
             />
             <p class="field-hint" data-for="name"></p>
           </div>
@@ -46,7 +46,7 @@
               required
               autocomplete="email"
               placeholder="you@example.com"
-              class="contact-input w-full rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-[#1a1a1a] placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
+              class="contact-input w-full rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-ink placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
             />
             <p class="field-hint" data-for="email"></p>
           </div>
@@ -61,7 +61,7 @@
               minlength="10"
               autocomplete="off"
               placeholder="Your message..."
-              class="contact-input w-full resize-none rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-[#1a1a1a] placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
+              class="contact-input w-full resize-none rounded-lg border border-gray-200 bg-white/80 px-4 py-2.5 text-sm text-ink placeholder-gray-500 outline-none transition-all dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder-gray-500"
             ></textarea>
             <p class="field-hint" data-for="message"></p>
           </div>
@@ -123,7 +123,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(5, 150, 105, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.1) 0%, transparent 70%);
     animation: contact-drift 20s infinite alternate ease-in-out;
   }
 
@@ -144,8 +144,8 @@
 
   /* Input focus glow */
   .contact-input:focus {
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    border-color: var(--color-accent-light);
+    box-shadow: 0 0 0 3px rgb(from var(--color-accent) r g b / 0.15);
   }
 
   /* Validation hint text */
@@ -196,9 +196,9 @@
       from 0deg,
       transparent 0%,
       transparent 15%,
-      rgba(5, 150, 105, 0.5) 25%,
-      rgba(5, 150, 105, 0.6) 30%,
-      rgba(5, 150, 105, 0.5) 35%,
+      rgb(from var(--color-accent) r g b / 0.5) 25%,
+      rgb(from var(--color-accent) r g b / 0.6) 30%,
+      rgb(from var(--color-accent) r g b / 0.5) 35%,
       transparent 45%,
       transparent 100%
     );
@@ -223,12 +223,12 @@
 
   /* Submit button lift on hover */
   .contact-submit {
-    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
+    box-shadow: 0 2px 8px rgb(from var(--color-accent) r g b / 0.2);
   }
 
   .contact-submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+    box-shadow: 0 6px 20px rgb(from var(--color-accent) r g b / 0.3);
   }
 
   /* Loading dots animation (global — injected dynamically via innerHTML) */
@@ -294,8 +294,8 @@
 
   /* Verified state: emerald dot */
   .turnstile-badge--verified .turnstile-badge-dot {
-    background-color: #10b981;
-    box-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+    background-color: var(--color-accent-light);
+    box-shadow: 0 0 4px rgb(from var(--color-accent-light) r g b / 0.4);
     animation: none;
   }
 

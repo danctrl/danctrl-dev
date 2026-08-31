@@ -154,7 +154,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
         </script>
     </head>
     <body
-        class="dot-grid bg-[#f7f7f5] text-[#1a1a1a] font-sans antialiased dark:bg-[#0a0a0a] dark:text-gray-50"
+        class="dot-grid bg-paper text-ink font-sans antialiased dark:bg-void dark:text-gray-50"
     >
         {!minimal && (
         <a
@@ -164,20 +164,35 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
         >
         )}
         {!minimal && (
+        <div
+            id="nav-sentinel"
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 h-6 w-px"
+        >
+        </div>
+        )}
+        {!minimal && (
         <nav
-            class="glass fixed top-0 left-0 right-0 z-50 border-b dark:border-b"
+            id="site-header"
+            class="site-header fixed top-0 left-0 right-0 z-50"
             aria-label="Main navigation"
         >
             <div
-                class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+                class="site-header-bar glass mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
             >
-                <!-- Logo -->
-                <a
-                    href="/"
-                    class="font-mono text-lg font-extrabold tracking-tight text-[#1a1a1a] dark:text-white"
-                >
-                    danctrl
-                </a>
+                <!-- Logo + migrated status dot -->
+                <div class="flex items-center">
+                    <a
+                        href="/"
+                        class="site-logo font-mono text-lg font-extrabold tracking-tight text-ink dark:text-white"
+                    >
+                        <span class="site-logo-full">danctrl</span>
+                        <span class="site-logo-short" aria-hidden="true"
+                            >d<span class="typing-cursor">_</span></span
+                        >
+                    </a>
+                    <span class="header-status-dot" aria-hidden="true"></span>
+                </div>
 
                 <!-- Center nav links -->
                 <ul
@@ -212,12 +227,13 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 <!-- Right side: CV button + theme toggle + mobile menu -->
                 <div class="flex items-center gap-3">
                     <div
-                        class="btn-cv-wrap hidden w-35px items-center justify-center sm:flex"
+                        class="btn-cv-wrap relative hidden items-center justify-center sm:flex"
                     >
                         <a
                             href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label="Download CV"
                             class="btn-cv group relative inline-flex h-10 w-35 items-center justify-center overflow-hidden rounded-lg text-sm"
                         >
                             <span
@@ -238,6 +254,9 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                                 ></path>
                             </svg>
                         </a>
+                        <span class="btn-cv-tooltip" role="tooltip"
+                            >Download CV</span
+                        >
                     </div>
 
                     <!-- Theme toggle -->
@@ -278,7 +297,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     <!-- Mobile menu button -->
                     <button
                         id="mobile-menu-btn"
-                        class="text-gray-500 transition-colors hover:text-[#1a1a1a] md:hidden dark:text-gray-400 dark:hover:text-white"
+                        class="text-gray-500 transition-colors hover:text-ink md:hidden dark:text-gray-400 dark:hover:text-white"
                         aria-label="Toggle menu"
                     >
                         <svg
@@ -308,28 +327,28 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     <li>
                         <a
                             href="#about"
-                            class="transition-colors hover:text-[#1a1a1a] dark:hover:text-white"
+                            class="transition-colors hover:text-ink dark:hover:text-white"
                             >About</a
                         >
                     </li>
                     <li>
                         <a
                             href="#projects"
-                            class="transition-colors hover:text-[#1a1a1a] dark:hover:text-white"
+                            class="transition-colors hover:text-ink dark:hover:text-white"
                             >Projects</a
                         >
                     </li>
                     <li>
                         <a
                             href="#skills"
-                            class="transition-colors hover:text-[#1a1a1a] dark:hover:text-white"
+                            class="transition-colors hover:text-ink dark:hover:text-white"
                             >Skills</a
                         >
                     </li>
                     <li>
                         <a
                             href="#contact"
-                            class="transition-colors hover:text-[#1a1a1a] dark:hover:text-white"
+                            class="transition-colors hover:text-ink dark:hover:text-white"
                             >Contact</a
                         >
                     </li>
@@ -370,7 +389,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 >
                     <div>
                         <p
-                            class="font-mono text-sm font-semibold text-[#1a1a1a] dark:text-white"
+                            class="font-mono text-sm font-semibold text-ink dark:text-white"
                         >
                             danctrl
                         </p>
@@ -572,9 +591,12 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 .querySelectorAll(".fade-in, .fade-in-left")
                 .forEach((el) => observer.observe(el));
 
-            // Cursor glow (desktop only, no touch)
+            // Cursor glow (desktop only, no touch, no reduced-motion)
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
             const glow = document.getElementById("cursor-glow");
-            if (glow && !("ontouchstart" in window)) {
+            if (glow && !("ontouchstart" in window) && !reduceMotion) {
                 let mouseX = 0;
                 let mouseY = 0;
                 let glowX = 0;
@@ -606,6 +628,36 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     requestAnimationFrame(animateGlow);
                 }
                 animateGlow();
+            }
+
+            // Header scroll state — sentinel-driven, no scroll listener.
+            // CSS handles every transition; reduced-motion is covered by the
+            // global transition override in global.css.
+            const siteHeader = document.getElementById("site-header");
+            const navSentinel = document.getElementById("nav-sentinel");
+            const statusSentinel = document.getElementById("status-sentinel");
+
+            if (siteHeader && navSentinel) {
+                new IntersectionObserver(
+                    ([entry]) => {
+                        siteHeader.dataset.scrolled = String(
+                            !entry.isIntersecting,
+                        );
+                    },
+                    { threshold: 0 },
+                ).observe(navSentinel);
+            }
+
+            // Second, independent sentinel: hero status badge leaving viewport.
+            if (siteHeader && statusSentinel) {
+                new IntersectionObserver(
+                    ([entry]) => {
+                        siteHeader.dataset.statusVisible = String(
+                            !entry.isIntersecting,
+                        );
+                    },
+                    { threshold: 0 },
+                ).observe(statusSentinel);
             }
         </script>
 

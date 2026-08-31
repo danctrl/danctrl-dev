@@ -61,7 +61,7 @@ const projects = [
 <section id="projects" class="py-24">
   <div class="mx-auto max-w-5xl px-6">
     <div class="fade-in mb-12 flex items-center justify-between">
-      <h2 class="font-mono text-xl font-bold text-[#1a1a1a] sm:text-2xl dark:text-white">Projects</h2>
+      <h2 class="font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">Projects</h2>
       <button
         id="archive-toggle"
         class="group/switch inline-flex items-center gap-3 rounded-lg border border-black/5 bg-white/60 px-4 py-2 text-sm text-gray-600 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/50 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-400 dark:hover:border-emerald-500/50 dark:hover:text-emerald-400"
@@ -99,7 +99,7 @@ const projects = [
             <div class="p-6">
             {/* Header: title + badge */}
             <div class="mb-3 flex items-start justify-between gap-3">
-              <h3 class="font-mono font-semibold text-[#1a1a1a] dark:text-white">
+              <h3 class="font-mono font-semibold text-ink dark:text-white">
                 {project.title}
               </h3>
               {project.badge === "Live" ? (
@@ -145,13 +145,13 @@ const projects = [
 
 <style>
   #archive-toggle.archive-active {
-    border-color: rgba(16, 185, 129, 0.5);
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
-    color: #059669;
+    border-color: rgb(from var(--color-accent-light) r g b / 0.5);
+    box-shadow: 0 0 12px rgb(from var(--color-accent-light) r g b / 0.15);
+    color: var(--color-accent);
   }
 
   :global(.dark) #archive-toggle.archive-active {
-    color: #10b981;
+    color: var(--color-accent-light);
   }
 </style>
 
@@ -161,6 +161,7 @@ const projects = [
   const thumb = document.getElementById("switch-thumb");
   const activeCards = document.querySelectorAll<HTMLElement>('[data-status="active"]');
   const archiveCards = document.querySelectorAll<HTMLElement>('[data-status="archived"]');
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let isOpen = false;
 
@@ -173,7 +174,7 @@ const projects = [
   });
 
   function setSwitchOn() {
-    if (track) { track.style.backgroundColor = "#059669"; }
+    if (track) { track.style.backgroundColor = "var(--color-accent)"; }
     if (thumb) { thumb.style.transform = "translateX(16px)"; }
     toggle?.classList.add("archive-active");
   }
@@ -184,9 +185,28 @@ const projects = [
     toggle?.classList.remove("archive-active");
   }
 
+  /** Swap card sets with no transition — used when motion is reduced. */
+  function swapInstantly(hide: NodeListOf<HTMLElement>, show: NodeListOf<HTMLElement>, opacity: string) {
+    hide.forEach((card) => {
+      card.style.display = "none";
+      card.style.transition = "none";
+    });
+    show.forEach((card) => {
+      card.style.display = "";
+      card.style.transition = "none";
+      card.style.transform = "none";
+      card.style.opacity = opacity;
+    });
+  }
+
   function showArchive() {
     isOpen = true;
     setSwitchOn();
+
+    if (reduceMotion) {
+      swapInstantly(activeCards, archiveCards, "0.85");
+      return;
+    }
 
     // Fade out active cards
     activeCards.forEach((card) => {
@@ -219,6 +239,11 @@ const projects = [
   function showActive() {
     isOpen = false;
     setSwitchOff();
+
+    if (reduceMotion) {
+      swapInstantly(archiveCards, activeCards, "1");
+      return;
+    }
 
     // Fade out archive cards
     const cards = Array.from(archiveCards).reverse();
