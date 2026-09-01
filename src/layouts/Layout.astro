@@ -172,9 +172,18 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
         </div>
         )}
         {!minimal && (
+        <div
+            id="top-sentinel"
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 h-24 w-px"
+        >
+        </div>
+        )}
+        {!minimal && (
         <nav
             id="site-header"
             class="site-header fixed top-0 left-0 right-0 z-50"
+            data-at-top="true"
             aria-label="Main navigation"
         >
             <div
@@ -752,12 +761,16 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             }
 
             // Header scroll state — sentinel-driven, no scroll listener.
-            // The sentinel spans 85vh, so the header stays flat over the
-            // hero and only floats once the hero is nearly scrolled past.
-            // CSS handles every transition; reduced-motion is covered by the
-            // global transition override in global.css.
+            // Two sentinels, three states:
+            //   at top            → flat bar, no surface (sits in the hero)
+            //   scrolling in hero → hidden, slid out past the top edge
+            //   past the hero     → floating rounded bar
+            // The nav sentinel spans 85vh so the header returns just before
+            // About arrives. CSS handles every transition; reduced-motion is
+            // covered by the global transition override in global.css.
             const siteHeader = document.getElementById("site-header");
             const navSentinel = document.getElementById("nav-sentinel");
+            const topSentinel = document.getElementById("top-sentinel");
 
             if (siteHeader && navSentinel) {
                 new IntersectionObserver(
@@ -768,6 +781,15 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     },
                     { threshold: 0 },
                 ).observe(navSentinel);
+            }
+
+            if (siteHeader && topSentinel) {
+                new IntersectionObserver(
+                    ([entry]) => {
+                        siteHeader.dataset.atTop = String(entry.isIntersecting);
+                    },
+                    { threshold: 0 },
+                ).observe(topSentinel);
             }
         </script>
 
