@@ -19,12 +19,12 @@ const categories = [
 ];
 ---
 
-<section id="skills" class="py-24">
+<section id="skills" class="py-48">
   <div class="mx-auto max-w-5xl px-6">
     <h2 class="fade-in mb-12 font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">Skills</h2>
-    <div class="fade-in grid grid-cols-1 gap-8 sm:grid-cols-2">
-      {categories.map((cat) => (
-        <div>
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      {categories.map((cat, i) => (
+        <div class="fade-in" style={`transition-delay: ${i * 120}ms`}>
           <p class="mb-3 text-xs font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-500">{cat.label}</p>
           <div class="flex flex-wrap gap-2">
             {cat.skills.map((skill) => (

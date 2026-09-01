@@ -86,8 +86,9 @@ const education = [
 ];
 ---
 
-<!-- About -->
-<section id="about" class="py-24">
+<!-- About – includes Experience and Education as sub-blocks, so the nav
+     progress bar spans the whole stretch instead of pinning at 100%. -->
+<section id="about" class="py-48">
   <div class="mx-auto max-w-5xl px-6">
     <div class="fade-in flex flex-col items-center gap-12 md:flex-row md:items-start">
       <!-- Photo -->
@@ -166,11 +167,9 @@ const education = [
       </div>
     </div>
   </div>
-</section>
 
-<!-- Experience -->
-<section id="experience" class="py-24">
-  <div class="mx-auto max-w-5xl px-6">
+  <!-- Experience -->
+  <div id="experience" class="snap-block mx-auto max-w-5xl px-6 pt-56">
     <h2 class="fade-in mb-12 font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">Experience</h2>
 
     <div class="timeline-line relative ml-4">
@@ -202,11 +201,9 @@ const education = [
       ))}
     </div>
   </div>
-</section>
 
-<!-- Education & Certifications -->
-<section id="education" class="py-24">
-  <div class="mx-auto max-w-5xl px-6">
+  <!-- Education & Certifications -->
+  <div id="education" class="snap-block mx-auto max-w-5xl px-6 pt-56">
     <h2 class="fade-in mb-12 font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">Education & Certifications</h2>
 
     <div class="timeline-line relative ml-4">

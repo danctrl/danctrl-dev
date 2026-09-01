@@ -10,7 +10,8 @@ html {
 }
 
 /* Anchor scroll offset */
-section[id] {
+section[id],
+.snap-block {
   scroll-margin-top: 80px;
 }
 
@@ -360,7 +361,7 @@ html.theme-transition *::after {
 .fade-in {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
 }
 
 .fade-in.is-visible {
@@ -372,7 +373,7 @@ html.theme-transition *::after {
 .fade-in-left {
   opacity: 0;
   transform: translateX(-20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 .fade-in-left.is-visible {
@@ -468,27 +469,40 @@ html.theme-transition *::after {
   color: #ffffff;
 }
 
-/* Nav link – active: emerald dot + emerald text */
+/* Nav link – active: emerald text + scroll progress bar underneath.
+   ::after is the track, ::before the fill; the fill's width follows
+   --nav-progress (0…1), written by the scroll handler in Layout.astro. */
 .nav-link.active {
   color: var(--color-accent);
 }
 
 .nav-link.active::after {
-  width: 4px;
-  height: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  opacity: 1;
+  width: 100%;
+  left: 0;
   bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-accent);
+  opacity: 0.25;
+}
+
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: calc(var(--nav-progress, 0) * 100%);
+  border-radius: 1px;
+  background-color: var(--color-accent);
 }
 
 .dark .nav-link.active {
   color: var(--color-accent);
 }
 
-.dark .nav-link.active::after {
+.dark .nav-link.active::after,
+.dark .nav-link.active::before {
   background-color: var(--color-accent);
 }
 
@@ -667,26 +681,15 @@ html.theme-transition *::after {
   opacity: 1;
 }
 
-/* Status dot migrating in from the hero badge */
-.header-status-dot {
-  flex: 0 0 auto;
-  width: 0;
-  height: 0.5rem;
-  margin-left: 0;
-  border-radius: 9999px;
-  background-color: var(--color-accent-light);
-  opacity: 0;
-  transition:
-    width 0.3s ease,
-    margin-left 0.3s ease,
-    opacity 0.3s ease;
+/* Brand mark: the blinking underscore carries the accent. */
+.logo-accent {
+  color: var(--color-accent);
 }
 
-.site-header[data-status-visible="true"] .header-status-dot {
-  width: 0.5rem;
-  margin-left: 0.5rem;
-  opacity: 1;
+.dark .logo-accent {
+  color: var(--color-accent-light);
 }
+
 
 /* CV button collapses to a square icon button */
 .btn-cv {

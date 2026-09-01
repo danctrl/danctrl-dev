@@ -167,7 +167,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
         <div
             id="nav-sentinel"
             aria-hidden="true"
-            class="pointer-events-none absolute top-0 left-0 h-6 w-px"
+            class="pointer-events-none absolute top-0 left-0 h-[85vh] w-px"
         >
         </div>
         )}
@@ -180,7 +180,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             <div
                 class="site-header-bar glass mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
             >
-                <!-- Logo + migrated status dot -->
+                <!-- Logo -->
                 <div class="flex items-center">
                     <a
                         href="/"
@@ -188,10 +188,10 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     >
                         <span class="site-logo-full">danctrl</span>
                         <span class="site-logo-short" aria-hidden="true"
-                            >d<span class="typing-cursor">_</span></span
+                            >d<span class="typing-cursor logo-accent">_</span
+                            ></span
                         >
                     </a>
-                    <span class="header-status-dot" aria-hidden="true"></span>
                 </div>
 
                 <!-- Center nav links -->
@@ -490,12 +490,130 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                                 l.classList.remove("active"),
                             );
                             link.classList.add("active");
+                            updateNavProgress();
                         }
                     });
                 },
                 { rootMargin: "-40% 0px -60% 0px" },
             );
             sections.forEach((section) => navObserver.observe(section));
+
+            // Scroll position inside the active section, drawn as a bar
+            // under the nav link. Uses the same 40%-of-viewport probe line
+            // as the observer above, so bar and active state agree.
+            function updateNavProgress() {
+                const active = document.querySelector<HTMLElement>(
+                    ".nav-link.active[data-section]",
+                );
+                document
+                    .querySelectorAll<HTMLElement>(".nav-link[data-section]")
+                    .forEach((l) => {
+                        if (l !== active)
+                            l.style.setProperty("--nav-progress", "0");
+                    });
+                if (!active) return;
+                const section = document.getElementById(
+                    active.dataset.section ?? "",
+                );
+                if (!section) return;
+                const rect = section.getBoundingClientRect();
+                if (rect.height === 0) return;
+                const probe = window.innerHeight * 0.4;
+                const progress = Math.min(
+                    Math.max((probe - rect.top) / rect.height, 0),
+                    1,
+                );
+                active.style.setProperty("--nav-progress", String(progress));
+            }
+
+            let progressTicking = false;
+            function scheduleNavProgress() {
+                if (progressTicking) return;
+                progressTicking = true;
+                requestAnimationFrame(() => {
+                    progressTicking = false;
+                    updateNavProgress();
+                });
+            }
+
+            window.addEventListener("scroll", scheduleNavProgress, {
+                passive: true,
+            });
+            window.addEventListener("resize", scheduleNavProgress);
+            updateNavProgress();
+
+            // Anchor navigation: longer, eased glide instead of the browser's
+            // native smooth scroll (which is short and not tunable). The CSS
+            // `scroll-smooth` class stays as the no-JS fallback, so every step
+            // here has to pass behavior "instant" or it would fight it.
+            const SCROLL_DURATION = 1600;
+            const SCROLL_OFFSET = 80; // matches section[id] scroll-margin-top
+
+            function easeInOutCubic(t: number) {
+                return t < 0.5
+                    ? 4 * t * t * t
+                    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            let scrollAnimation = 0;
+            function cancelScrollAnimation() {
+                if (scrollAnimation) cancelAnimationFrame(scrollAnimation);
+                scrollAnimation = 0;
+            }
+            // Any manual input wins over the animation
+            ["wheel", "touchstart", "keydown"].forEach((evt) =>
+                window.addEventListener(evt, cancelScrollAnimation, {
+                    passive: true,
+                }),
+            );
+
+            document
+                .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+                .forEach((anchor) => {
+                    anchor.addEventListener("click", (event) => {
+                        const id = anchor.getAttribute("href")?.slice(1);
+                        if (!id) return;
+                        const target = document.getElementById(id);
+                        if (!target) return;
+                        event.preventDefault();
+
+                        const to =
+                            target.getBoundingClientRect().top +
+                            window.scrollY -
+                            SCROLL_OFFSET;
+
+                        if (
+                            window.matchMedia("(prefers-reduced-motion: reduce)")
+                                .matches
+                        ) {
+                            window.scrollTo({ top: to, behavior: "instant" });
+                            history.replaceState(null, "", `#${id}`);
+                            return;
+                        }
+
+                        cancelScrollAnimation();
+                        const from = window.scrollY;
+                        const startedAt = performance.now();
+
+                        const step = (now: number) => {
+                            const t = Math.min(
+                                (now - startedAt) / SCROLL_DURATION,
+                                1,
+                            );
+                            window.scrollTo({
+                                top: from + (to - from) * easeInOutCubic(t),
+                                behavior: "instant",
+                            });
+                            if (t < 1) {
+                                scrollAnimation = requestAnimationFrame(step);
+                            } else {
+                                cancelScrollAnimation();
+                                history.replaceState(null, "", `#${id}`);
+                            }
+                        };
+                        scrollAnimation = requestAnimationFrame(step);
+                    });
+                });
 
             // Mobile menu toggle
             const btn = document.getElementById("mobile-menu-btn");
@@ -585,7 +703,10 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                         }
                     });
                 },
-                { threshold: 0.1 },
+                // Fire while the element is still ~12% of a viewport below
+                // the fold, so the 1.2s fade is already underway by the
+                // time it is actually on screen.
+                { threshold: 0, rootMargin: "0px 0px 12% 0px" },
             );
             document
                 .querySelectorAll(".fade-in, .fade-in-left")
@@ -631,11 +752,12 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             }
 
             // Header scroll state — sentinel-driven, no scroll listener.
+            // The sentinel spans 85vh, so the header stays flat over the
+            // hero and only floats once the hero is nearly scrolled past.
             // CSS handles every transition; reduced-motion is covered by the
             // global transition override in global.css.
             const siteHeader = document.getElementById("site-header");
             const navSentinel = document.getElementById("nav-sentinel");
-            const statusSentinel = document.getElementById("status-sentinel");
 
             if (siteHeader && navSentinel) {
                 new IntersectionObserver(
@@ -646,18 +768,6 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     },
                     { threshold: 0 },
                 ).observe(navSentinel);
-            }
-
-            // Second, independent sentinel: hero status badge leaving viewport.
-            if (siteHeader && statusSentinel) {
-                new IntersectionObserver(
-                    ([entry]) => {
-                        siteHeader.dataset.statusVisible = String(
-                            !entry.isIntersecting,
-                        );
-                    },
-                    { threshold: 0 },
-                ).observe(statusSentinel);
             }
         </script>
 

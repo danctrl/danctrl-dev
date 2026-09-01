@@ -1,4 +1,4 @@
-<section id="contact" class="relative py-24">
+<section id="contact" class="relative py-48">
   <!-- Animated emerald gradient blob behind the card -->
   <div class="contact-blob absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="contact-blob-inner"></div>
@@ -11,14 +11,14 @@
 
       <!-- Form view -->
       <div id="contact-form-view">
-        <h2 class="mb-3 text-center font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">
+        <h2 class="fade-in mb-3 text-center font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white" style="transition-delay: 150ms">
           Get in Touch
         </h2>
-        <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
+        <p class="fade-in mb-8 text-center text-gray-500 dark:text-gray-400" style="transition-delay: 250ms">
           Have a project idea, a question, or just want to connect? Drop me a message.
         </p>
 
-        <form action="/api/contact" method="POST" novalidate class="flex flex-col gap-5">
+        <form action="/api/contact" method="POST" novalidate class="fade-in flex flex-col gap-5" style="transition-delay: 350ms">
           <!-- Honeypot: hidden from real users, bots fill it in -->
           <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" />
 
