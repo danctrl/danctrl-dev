@@ -779,6 +779,10 @@ html.theme-transition *::after {
 }
 
 /* Hamburger -> X, pure CSS transform, no icon swap in JS. */
+/* Visibility is owned here rather than by a md:hidden utility on the button.
+   This rule is unlayered and unlayered CSS beats every @layer, so a Tailwind
+   display utility would lose to the display: flex below and the burger would
+   stay visible on desktop. 48rem is Tailwind's default md breakpoint. */
 .menu-toggle {
   position: relative;
   display: flex;
@@ -788,6 +792,12 @@ html.theme-transition *::after {
   align-items: center;
   justify-content: center;
   gap: 5px;
+}
+
+@media (min-width: 48rem) {
+  .menu-toggle {
+    display: none;
+  }
 }
 
 .menu-toggle-bar {
