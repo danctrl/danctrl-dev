@@ -123,7 +123,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.1) 0%, transparent 70%);
     animation: contact-drift 20s infinite alternate ease-in-out;
   }
 
@@ -145,7 +145,7 @@
   /* Input focus glow */
   .contact-input:focus {
     border-color: var(--color-accent-light);
-    box-shadow: 0 0 0 3px rgb(from var(--color-accent) r g b / 0.15);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.15);
   }
 
   /* Validation hint text */
@@ -196,9 +196,9 @@
       from 0deg,
       transparent 0%,
       transparent 15%,
-      rgb(from var(--color-accent) r g b / 0.5) 25%,
-      rgb(from var(--color-accent) r g b / 0.6) 30%,
-      rgb(from var(--color-accent) r g b / 0.5) 35%,
+      rgb(var(--accent-rgb) / 0.5) 25%,
+      rgb(var(--accent-rgb) / 0.6) 30%,
+      rgb(var(--accent-rgb) / 0.5) 35%,
       transparent 45%,
       transparent 100%
     );
@@ -223,12 +223,12 @@
 
   /* Submit button lift on hover */
   .contact-submit {
-    box-shadow: 0 2px 8px rgb(from var(--color-accent) r g b / 0.2);
+    box-shadow: 0 2px 8px rgb(var(--accent-rgb) / 0.2);
   }
 
   .contact-submit:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgb(from var(--color-accent) r g b / 0.3);
+    box-shadow: 0 6px 20px rgb(var(--accent-rgb) / 0.3);
   }
 
   /* Loading dots animation (global — injected dynamically via innerHTML) */
@@ -295,7 +295,7 @@
   /* Verified state: emerald dot */
   .turnstile-badge--verified .turnstile-badge-dot {
     background-color: var(--color-accent-light);
-    box-shadow: 0 0 4px rgb(from var(--color-accent-light) r g b / 0.4);
+    box-shadow: 0 0 4px rgb(var(--accent-light-rgb) / 0.4);
     animation: none;
   }
 

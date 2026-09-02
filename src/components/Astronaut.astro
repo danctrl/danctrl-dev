@@ -25,7 +25,7 @@
     width: 300px;
     height: 300px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.15) 0%, transparent 70%);
     filter: blur(20px);
     pointer-events: none;
     z-index: -1;
@@ -39,13 +39,13 @@
 
   .astronaut-img {
     position: relative;
-    filter: drop-shadow(0 0 10px rgb(from var(--color-accent) r g b / 0.25));
+    filter: drop-shadow(0 0 10px rgb(var(--accent-rgb) / 0.25));
     will-change: transform;
     transition: filter 0.5s ease;
   }
 
   #astronaut.hovered .astronaut-img {
-    filter: drop-shadow(0 0 30px rgb(from var(--color-accent) r g b / 0.35));
+    filter: drop-shadow(0 0 30px rgb(var(--accent-rgb) / 0.35));
   }
 </style>
 

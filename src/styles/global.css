@@ -113,6 +113,21 @@ section[id],
   --color-hairline-dark: #262626; /* dark-mode 1px border */
 }
 
+/* Raw channels for alpha compositing. Deliberately not --color-* prefixed:
+   inside @theme that would mint a bogus bg-accent-rgb utility.
+
+   These exist because rgb(from var(--x) r g b / a) — relative colour syntax
+   with a var() origin — cannot be resolved statically and is parsed
+   inconsistently across engines. When it fails the whole declaration becomes
+   invalid at computed-value time, so border-color silently falls back to its
+   initial value, currentColor, and a hover meant to be emerald renders black
+   in light mode and white in dark. Keep in sync with the hex tokens above. */
+:root {
+  --accent-rgb: 5 150 105; /* #059669 */
+  --accent-light-rgb: 16 185 129; /* #10b981 */
+  --void-rgb: 10 10 10; /* #0a0a0a */
+}
+
 /* Smooth theme transitions */
 html.theme-transition,
 html.theme-transition *,
@@ -145,13 +160,13 @@ html.theme-transition *::after {
 
 /* Hero gradient overlay (subtle emerald glow) */
 .hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(from var(--color-accent) r g b / 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(from var(--color-accent) r g b / 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent-rgb) / 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(var(--accent-rgb) / 0.05) 0%, transparent 70%);
 }
 
 :root:not(.dark) .hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(from var(--color-accent) r g b / 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(from var(--color-accent) r g b / 0.03) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent-rgb) / 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(var(--accent-rgb) / 0.03) 0%, transparent 70%);
 }
 
 /* Panel utility — opaque surface + hairline. Deliberately not glass: a
@@ -172,7 +187,7 @@ html.theme-transition *::after {
   border-radius: 0.75rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-hairline);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.06);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.06);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -181,20 +196,20 @@ html.theme-transition *::after {
 }
 
 .section-card:not(.section-card--static):hover {
-  border-color: rgb(from var(--color-accent) r g b / 0.5);
-  box-shadow: 0 6px 16px rgb(from var(--color-void) r g b / 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  box-shadow: 0 6px 16px rgb(var(--void-rgb) / 0.1);
   transform: translateY(-4px);
 }
 
 .dark .section-card {
   background-color: var(--color-surface-dark);
   border-color: var(--color-hairline-dark);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.4);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.4);
 }
 
 .dark .section-card:not(.section-card--static):hover {
-  border-color: rgb(from var(--color-accent) r g b / 0.5);
-  box-shadow: 0 6px 16px rgb(from var(--color-void) r g b / 0.5);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  box-shadow: 0 6px 16px rgb(var(--void-rgb) / 0.5);
   transform: translateY(-4px);
 }
 
@@ -210,7 +225,7 @@ html.theme-transition *::after {
 
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
-  box-shadow: 0 4px 12px rgb(from var(--color-accent) r g b / 0.25);
+  box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.25);
 }
 
 /* Download CV button – shrink to icon */
@@ -233,7 +248,7 @@ html.theme-transition *::after {
 .btn-cv-wrap:hover .btn-cv::before {
   inset: 0 50px;
   background-color: var(--color-accent-hover);
-  box-shadow: 0 4px 12px rgb(from var(--color-accent) r g b / 0.25);
+  box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.25);
 }
 
 .btn-cv-text {
@@ -282,7 +297,7 @@ html.theme-transition *::after {
 
 .btn-secondary:hover {
   color: var(--color-accent);
-  border-color: rgb(from var(--color-accent-light) r g b / 0.5);
+  border-color: rgb(var(--accent-light-rgb) / 0.5);
 }
 
 .dark .btn-secondary {
@@ -293,7 +308,7 @@ html.theme-transition *::after {
 
 .dark .btn-secondary:hover {
   color: var(--color-accent-bright);
-  border-color: rgb(from var(--color-accent-light) r g b / 0.5);
+  border-color: rgb(var(--accent-light-rgb) / 0.5);
 }
 
 /* Timeline gradient line (pseudo-element to avoid border-image conflicts) */
@@ -332,7 +347,7 @@ html.theme-transition *::after {
 .timeline-entry:has(.section-card:hover) .timeline-dot,
 .timeline-dot.astronaut-near {
   background-color: var(--color-accent);
-  box-shadow: 0 0 20px rgb(from var(--color-accent) r g b / 0.3);
+  box-shadow: 0 0 20px rgb(var(--accent-rgb) / 0.3);
 }
 
 /* Scroll fade-in animation (default: from bottom) */
@@ -367,7 +382,7 @@ html.theme-transition *::after {
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.1) 0%, transparent 70%);
   filter: blur(40px);
   transform: translate(-50%, -50%);
   transition: opacity 0.3s ease;
@@ -379,7 +394,7 @@ html.theme-transition *::after {
 }
 
 :root:not(.dark) .cursor-glow {
-  background: radial-gradient(circle, rgb(from var(--color-accent) r g b / 0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.18) 0%, transparent 70%);
 }
 
 /* Floating geometric shapes */
@@ -504,12 +519,12 @@ html.theme-transition *::after {
 
 .avatar-wrap:hover {
   border-color: var(--color-accent);
-  box-shadow: 0 0 40px rgb(from var(--color-accent) r g b / 0.25), 0 10px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.25), 0 10px 40px rgba(0, 0, 0, 0.08);
   transform: translateY(-4px);
 }
 
 .dark .avatar-wrap:hover {
-  box-shadow: 0 0 40px rgb(from var(--color-accent) r g b / 0.3), 0 10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.3), 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
 /* Typing cursor blink */
@@ -527,24 +542,24 @@ html.theme-transition *::after {
 .skill-pill {
   background-color: var(--color-surface);
   border: 1px solid var(--color-hairline);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.06);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.06);
   transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .skill-pill:hover {
-  border-color: rgb(from var(--color-accent-light) r g b / 0.4);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.06);
+  border-color: rgb(var(--accent-light-rgb) / 0.4);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.06);
 }
 
 .dark .skill-pill {
   background-color: var(--color-surface-dark);
   border-color: var(--color-hairline-dark);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.4);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.4);
 }
 
 .dark .skill-pill:hover {
-  border-color: rgb(from var(--color-accent-light) r g b / 0.4);
-  box-shadow: 0 1px 2px rgb(from var(--color-void) r g b / 0.4);
+  border-color: rgb(var(--accent-light-rgb) / 0.4);
+  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.4);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -655,11 +670,11 @@ html.theme-transition *::after {
 .site-header[data-scrolled="true"] .site-header-bar {
   max-width: 56rem;
   border-radius: 1rem;
-  box-shadow: 0 8px 24px rgb(from var(--color-void) r g b / 0.1);
+  box-shadow: 0 8px 24px rgb(var(--void-rgb) / 0.1);
 }
 
 .dark .site-header[data-scrolled="true"] .site-header-bar {
-  box-shadow: 0 8px 24px rgb(from var(--color-void) r g b / 0.45);
+  box-shadow: 0 8px 24px rgb(var(--void-rgb) / 0.45);
 }
 
 /* Mobile menu: lives inside the bar, so the pill grows downward into a sheet
@@ -698,7 +713,7 @@ html.theme-transition *::after {
   height: 2px;
   overflow: hidden;
   border-radius: 1px;
-  background-color: rgb(from var(--color-accent) r g b / 0.15);
+  background-color: rgb(var(--accent-rgb) / 0.15);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -735,12 +750,12 @@ html.theme-transition *::after {
 /* Accent tint, not a neutral wash: the desktop link signals hover with an
    underline sweep, which is disabled here, so colour has to carry it. */
 .site-menu-link:hover {
-  background-color: rgb(from var(--color-accent) r g b / 0.08);
+  background-color: rgb(var(--accent-rgb) / 0.08);
   color: var(--color-accent);
 }
 
 .dark .site-menu-link:hover {
-  background-color: rgb(from var(--color-accent-light) r g b / 0.12);
+  background-color: rgb(var(--accent-light-rgb) / 0.12);
   color: var(--color-accent-bright);
 }
 
