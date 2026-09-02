@@ -186,72 +186,99 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             data-at-top="true"
             aria-label="Main navigation"
         >
-            <div
-                class="site-header-bar glass mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
-            >
-                <!-- Logo -->
-                <div class="flex items-center">
-                    <a
-                        href="/"
-                        class="site-logo font-mono text-lg font-extrabold tracking-tight text-ink dark:text-white"
-                    >
-                        <span class="site-logo-full">danctrl</span>
-                        <span class="site-logo-short" aria-hidden="true"
-                            >d<span class="typing-cursor logo-accent">_</span
-                            ></span
-                        >
-                    </a>
-                </div>
-
-                <!-- Center nav links -->
-                <ul
-                    class="hidden items-center gap-8 font-mono text-sm font-medium text-gray-500 md:flex dark:text-gray-400"
+            <div class="site-header-bar glass mx-auto flex max-w-5xl flex-col">
+                <div
+                    class="site-header-row relative flex items-center justify-between px-6 py-4"
                 >
-                    <li>
-                        <a href="#about" class="nav-link" data-section="about"
-                            >About</a
-                        >
-                    </li>
-                    <li>
+                    <!-- Logo -->
+                    <div class="flex items-center">
                         <a
-                            href="#projects"
-                            class="nav-link"
-                            data-section="projects">Projects</a
+                            href="/"
+                            class="site-logo font-mono text-lg font-extrabold tracking-tight text-ink dark:text-white"
                         >
-                    </li>
-                    <li>
-                        <a href="#skills" class="nav-link" data-section="skills"
-                            >Skills</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="#contact"
-                            class="nav-link"
-                            data-section="contact">Contact</a
-                        >
-                    </li>
-                </ul>
+                            danctrl<span class="site-logo-cursor" aria-hidden="true"
+                                ><span class="typing-cursor logo-accent">_</span
+                                ></span
+                            >
+                        </a>
+                    </div>
 
-                <!-- Right side: CV button + theme toggle + mobile menu -->
-                <div class="flex items-center gap-3">
-                    <div
-                        class="btn-cv-wrap relative hidden items-center justify-center sm:flex"
+                    <!-- Center nav links -->
+                    <ul
+                        class="hidden items-center gap-8 font-mono text-sm font-medium text-gray-500 md:flex dark:text-gray-400"
                     >
-                        <a
-                            href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Download CV"
-                            class="btn-cv group relative inline-flex h-10 w-35 items-center justify-center overflow-hidden rounded-lg text-sm"
+                        <li>
+                            <a href="#about" class="nav-link" data-section="about"
+                                >About</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#projects"
+                                class="nav-link"
+                                data-section="projects">Projects</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#skills" class="nav-link" data-section="skills"
+                                >Skills</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#contact"
+                                class="nav-link"
+                                data-section="contact">Contact</a
+                            >
+                        </li>
+                    </ul>
+
+                    <!-- Right side: CV button + theme toggle + mobile menu -->
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="btn-cv-wrap relative hidden items-center justify-center sm:flex"
                         >
-                            <span
-                                class="btn-cv-text whitespace-nowrap font-semibold text-white"
+                            <a
+                                href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Download CV"
+                                class="btn-cv group relative inline-flex h-10 w-35 items-center justify-center overflow-hidden rounded-lg text-sm"
+                            >
+                                <span
+                                    class="btn-cv-text whitespace-nowrap font-semibold text-white"
+                                    >Download CV</span
+                                >
+                                <svg
+                                    class="btn-cv-icon absolute h-5 w-5 text-white"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    ></path>
+                                </svg>
+                            </a>
+                            <span class="btn-cv-tooltip" role="tooltip"
                                 >Download CV</span
                             >
+                        </div>
+
+                        <!-- Theme toggle -->
+                        <button
+                            id="theme-toggle"
+                            class="relative h-9 w-9 overflow-hidden rounded-lg text-gray-500 transition-all hover:bg-emerald-600/10 hover:text-emerald-600 dark:text-gray-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-400"
+                            aria-label="Toggle theme"
+                        >
+                            <!-- Sun icon -->
                             <svg
-                                class="btn-cv-icon absolute h-5 w-5 text-white"
-                                fill="none"
+                                id="icon-sun"
+                                class="theme-icon absolute inset-0 m-auto h-5 w-5"
+                                fill="currentColor"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
                             >
@@ -259,119 +286,87 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                     stroke-width="2"
-                                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
                                 ></path>
                             </svg>
-                        </a>
-                        <span class="btn-cv-tooltip" role="tooltip"
-                            >Download CV</span
+                            <!-- Moon icon -->
+                            <svg
+                                id="icon-moon"
+                                class="theme-icon absolute inset-0 m-auto h-5 w-5"
+                                fill="currentColor"
+                                stroke="none"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                                ></path>
+                            </svg>
+                        </button>
+
+                        <!-- Mobile menu button -->
+                        <button
+                            id="mobile-menu-btn"
+                            class="menu-toggle text-gray-500 transition-colors hover:text-ink md:hidden dark:text-gray-400 dark:hover:text-white"
+                            aria-label="Toggle menu"
+                            aria-expanded="false"
+                            aria-controls="mobile-menu"
                         >
+                            <span class="menu-toggle-bar"></span>
+                            <span class="menu-toggle-bar"></span>
+                            <span class="menu-toggle-bar"></span>
+                        </button>
                     </div>
 
-                    <!-- Theme toggle -->
-                    <button
-                        id="theme-toggle"
-                        class="relative h-9 w-9 overflow-hidden rounded-lg text-gray-500 transition-all hover:bg-emerald-600/10 hover:text-emerald-600 dark:text-gray-400 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-400"
-                        aria-label="Toggle theme"
+                    <!-- Page progress hairline (mobile) -->
+                    <span class="header-progress" aria-hidden="true"
+                        ><span class="header-progress-fill"></span></span
                     >
-                        <!-- Sun icon -->
-                        <svg
-                            id="icon-sun"
-                            class="theme-icon absolute inset-0 m-auto h-5 w-5"
-                            fill="currentColor"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-                            ></path>
-                        </svg>
-                        <!-- Moon icon -->
-                        <svg
-                            id="icon-moon"
-                            class="theme-icon absolute inset-0 m-auto h-5 w-5"
-                            fill="currentColor"
-                            stroke="none"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                            ></path>
-                        </svg>
-                    </button>
-
-                    <!-- Mobile menu button -->
-                    <button
-                        id="mobile-menu-btn"
-                        class="text-gray-500 transition-colors hover:text-ink md:hidden dark:text-gray-400 dark:hover:text-white"
-                        aria-label="Toggle menu"
-                    >
-                        <svg
-                            class="h-6 w-6"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
                 </div>
-            </div>
 
-            <!-- Mobile menu -->
-            <div
-                id="mobile-menu"
-                class="hidden border-t border-gray-200 md:hidden dark:border-white/5"
-            >
-                <ul
-                    class="flex flex-col gap-4 px-6 py-4 text-sm text-gray-500 dark:text-gray-400"
-                >
-                    <li>
-                        <a
-                            href="#about"
-                            class="transition-colors hover:text-ink dark:hover:text-white"
-                            >About</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="#projects"
-                            class="transition-colors hover:text-ink dark:hover:text-white"
-                            >Projects</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="#skills"
-                            class="transition-colors hover:text-ink dark:hover:text-white"
-                            >Skills</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="#contact"
-                            class="transition-colors hover:text-ink dark:hover:text-white"
-                            >Contact</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-emerald-600 transition-colors hover:text-emerald-600 dark:text-emerald-400"
-                        >
-                            Download CV
-                        </a>
-                    </li>
-                </ul>
+                <!-- Mobile menu -->
+                <div id="mobile-menu" class="site-menu" inert>
+                    <ul
+                        class="flex flex-col px-4 pt-2 pb-3 text-sm text-gray-500 dark:text-gray-400"
+                    >
+                        <li>
+                            <a
+                                href="#about"
+                                class="nav-link site-menu-link"
+                                data-section="about">About</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#projects"
+                                class="nav-link site-menu-link"
+                                data-section="projects">Projects</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#skills"
+                                class="nav-link site-menu-link"
+                                data-section="skills">Skills</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#contact"
+                                class="nav-link site-menu-link"
+                                data-section="contact">Contact</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="site-menu-link font-medium text-emerald-600 dark:text-emerald-400"
+                                >Download CV</a
+                            >
+                        </li>
+                    </ul>
+                </div>
             </div>
         </nav>
         )}
@@ -511,6 +506,15 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             // under the nav link. Uses the same 40%-of-viewport probe line
             // as the observer above, so bar and active state agree.
             function updateNavProgress() {
+                // Mobile has no room for per-section bars, so the header
+                // hairline shows whole-page progress instead.
+                const scrollable =
+                    document.documentElement.scrollHeight - window.innerHeight;
+                document.documentElement.style.setProperty(
+                    "--page-progress",
+                    String(scrollable > 0 ? window.scrollY / scrollable : 0),
+                );
+
                 const active = document.querySelector<HTMLElement>(
                     ".nav-link.active[data-section]",
                 );
@@ -624,17 +628,37 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     });
                 });
 
-            // Mobile menu toggle
-            const btn = document.getElementById("mobile-menu-btn");
+            // Mobile menu. Open state lives on the header so CSS can drive the
+            // sheet, the hamburger morph and the progress bar from one flag.
+            const headerEl = document.getElementById("site-header");
+            const menuBtn = document.getElementById("mobile-menu-btn");
             const menu = document.getElementById("mobile-menu");
-            btn?.addEventListener("click", () =>
-                menu?.classList.toggle("hidden"),
+
+            function setMenuOpen(open: boolean) {
+                if (!headerEl || !menu || !menuBtn) return;
+                headerEl.dataset.menuOpen = String(open);
+                menuBtn.setAttribute("aria-expanded", String(open));
+                // Keeps collapsed links out of the tab order.
+                menu.toggleAttribute("inert", !open);
+            }
+
+            menuBtn?.addEventListener("click", () =>
+                setMenuOpen(headerEl?.dataset.menuOpen !== "true"),
             );
             menu?.querySelectorAll("a").forEach((link) =>
-                link.addEventListener("click", () =>
-                    menu?.classList.add("hidden"),
-                ),
+                link.addEventListener("click", () => setMenuOpen(false)),
             );
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") setMenuOpen(false);
+            });
+            document.addEventListener("click", (e) => {
+                if (
+                    headerEl?.dataset.menuOpen === "true" &&
+                    !headerEl.contains(e.target as Node)
+                ) {
+                    setMenuOpen(false);
+                }
+            });
 
             // Theme toggle with rise/set animation
             const toggle = document.getElementById("theme-toggle");
@@ -787,6 +811,9 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 new IntersectionObserver(
                     ([entry]) => {
                         siteHeader.dataset.atTop = String(entry.isIntersecting);
+                        // Header slides away mid-hero — don't let an open
+                        // menu ride it offscreen.
+                        if (!entry.isIntersecting) setMenuOpen(false);
                     },
                     { threshold: 0 },
                 ).observe(topSentinel);

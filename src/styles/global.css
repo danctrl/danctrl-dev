@@ -689,29 +689,145 @@ html.theme-transition *::after {
   box-shadow: 0 8px 24px rgb(from var(--color-void) r g b / 0.45);
 }
 
-/* Logo: danctrl → d_ (reuses .typing-cursor blink) */
-.site-logo {
+/* Mobile menu: lives inside the bar, so the pill grows downward into a sheet
+   and inherits its glass, radius and width for free. 0fr -> 1fr animates
+   open/close without a hard-coded height. */
+.site-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.site-menu > ul {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.site-header[data-menu-open="true"] .site-menu {
+  grid-template-rows: 1fr;
+}
+
+/* Utility layer loses to the unlayered rules above, so md:hidden can't do this. */
+@media (min-width: 768px) {
+  .site-menu {
+    display: none;
+  }
+}
+
+/* Page progress on the row's bottom edge: doubles as the menu divider and
+   holds still while the sheet expands. Inset clears the 1rem corners, so the
+   bar needs no overflow: hidden (which would clip the CV tooltip). */
+.header-progress {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  left: 1.5rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background-color: rgb(from var(--color-accent) r g b / 0.15);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.site-header[data-scrolled="true"] .header-progress,
+.site-header[data-menu-open="true"] .header-progress {
+  opacity: 1;
+}
+
+.header-progress-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--page-progress, 0) * 100%);
+  border-radius: inherit;
+  background-color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .header-progress {
+    display: none;
+  }
+}
+
+.site-menu-link {
+  display: block;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.site-menu-link:hover {
+  background-color: rgb(from var(--color-ink) r g b / 0.05);
+  color: var(--color-ink);
+}
+
+.dark .site-menu-link:hover {
+  background-color: rgb(from var(--color-paper) r g b / 0.06);
+  color: #fff;
+}
+
+.site-menu-link.active {
+  color: var(--color-accent);
+}
+
+/* Inherited .nav-link underline/progress bars would double up with the
+   header hairline. */
+.site-menu-link::before,
+.site-menu-link::after {
+  display: none;
+}
+
+/* Hamburger -> X, pure CSS transform, no icon swap in JS. */
+.menu-toggle {
   position: relative;
+  display: flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle-bar {
+  display: block;
+  height: 2px;
+  width: 18px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.site-header[data-menu-open="true"] .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header[data-menu-open="true"] .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header[data-menu-open="true"] .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Logo: danctrl, with a blinking cursor that appears once detached from top.
+   Outer span fades, inner span blinks — two opacities, so they multiply
+   instead of the animation overriding the transition. */
+.site-logo {
   display: inline-block;
 }
 
-.site-logo-full,
-.site-logo-short {
+.site-logo-cursor {
+  display: inline-block;
+  opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.site-logo-short {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-}
-
-.site-header[data-scrolled="true"] .site-logo-full {
-  opacity: 0;
-}
-
-.site-header[data-scrolled="true"] .site-logo-short {
+.site-header[data-scrolled="true"] .site-logo-cursor {
   opacity: 1;
 }
 
