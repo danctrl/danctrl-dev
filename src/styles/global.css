@@ -230,6 +230,10 @@ html.theme-transition *::after {
 
 /* Download CV button – shrink to icon */
 .btn-cv {
+  /* Own stacking context: the fill below is a z-index:-1 pseudo, which would
+     otherwise drop into .site-header's negative layer and hide behind the
+     opaque .site-header-bar once the header is scrolled/floating. */
+  isolation: isolate;
   background-color: transparent;
   font-family: var(--font-mono);
   letter-spacing: 0.02em;
@@ -628,7 +632,7 @@ html.theme-transition *::after {
 /* Mid-hero: past the top but not yet at About — slide the bar away, so the
    hero reads as a full screen of its own. visibility is delayed to the end
    of the slide so the links stay untabbable once gone. */
-.site-header[data-at-top="false"]:not([data-scrolled="true"]) {
+.site-header[data-at-top="false"]:not([data-scrolled="true"]):not([data-menu-open="true"]) {
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
@@ -640,7 +644,7 @@ html.theme-transition *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header[data-at-top="false"]:not([data-scrolled="true"]) {
+  .site-header[data-at-top="false"]:not([data-scrolled="true"]):not([data-menu-open="true"]) {
     transition-delay: 0s;
   }
 }
@@ -655,25 +659,32 @@ html.theme-transition *::after {
     box-shadow 0.35s ease;
 }
 
-/* Unscrolled: no surface of its own — sits inside the hero. */
-.site-header:not([data-scrolled="true"]) .site-header-bar {
+/* Unscrolled: no surface of its own — sits inside the hero. An open menu is
+   exempt: the sheet nests inside the bar to inherit its surface, so without
+   this the panel drops out and page content shows through the menu. */
+.site-header:not([data-scrolled="true"]):not([data-menu-open="true"]) .site-header-bar {
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
 }
 
-/* Scrolled: detached from the top edge, narrower, rounded. */
-.site-header[data-scrolled="true"] {
+/* Scrolled — or menu open at the top: detached from the top edge, narrower,
+   rounded. Chained :not() above rather than a competing rule here, so the
+   surface stays defined once, by .panel. */
+.site-header[data-scrolled="true"],
+.site-header[data-menu-open="true"] {
   padding: 0.75rem 1rem;
 }
 
-.site-header[data-scrolled="true"] .site-header-bar {
+.site-header[data-scrolled="true"] .site-header-bar,
+.site-header[data-menu-open="true"] .site-header-bar {
   max-width: 56rem;
   border-radius: 1rem;
   box-shadow: 0 8px 24px rgb(var(--void-rgb) / 0.1);
 }
 
-.dark .site-header[data-scrolled="true"] .site-header-bar {
+.dark .site-header[data-scrolled="true"] .site-header-bar,
+.dark .site-header[data-menu-open="true"] .site-header-bar {
   box-shadow: 0 8px 24px rgb(var(--void-rgb) / 0.45);
 }
 
@@ -713,9 +724,15 @@ html.theme-transition *::after {
   height: 2px;
   overflow: hidden;
   border-radius: 1px;
-  background-color: rgb(var(--accent-rgb) / 0.15);
+  /* Neutral track: the element also serves as the menu divider, where emerald
+     reads as decoration. Progress fill keeps the accent. */
+  background-color: var(--color-hairline);
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+.dark .header-progress {
+  background-color: var(--color-hairline-dark);
 }
 
 .site-header[data-scrolled="true"] .header-progress,
