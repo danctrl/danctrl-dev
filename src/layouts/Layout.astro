@@ -360,14 +360,29 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                                 data-section="contact">Contact</a
                             >
                         </li>
-                        <li>
+                        <li class="mt-2 px-3">
                             <a
                                 href="https://docs.danctrl.dev/share/lj9NqaxW2aNycYgjLixAujQx2AvL2h3GUjcP0WqBrXmRUFSI3Y"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="site-menu-link font-medium text-emerald-600 dark:text-emerald-400"
-                                >Download CV</a
+                                aria-label="Download CV"
+                                class="menu-cv flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-mono text-sm font-semibold text-white"
                             >
+                                <svg
+                                    class="h-5 w-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                    ></path>
+                                </svg>
+                                Download CV
+                            </a>
                         </li>
                     </ul>
                 </div>

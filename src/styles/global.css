@@ -798,6 +798,21 @@ html.theme-transition *::after {
   display: none;
 }
 
+/* Download CV inside the mobile sheet: a filled emerald button matching the
+   desktop CV button (same accent tokens), instead of a plain text link. */
+.menu-cv {
+  background-color: var(--color-accent);
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.menu-cv:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.25);
+}
+
 /* Hamburger -> X, pure CSS transform, no icon swap in JS. */
 /* Visibility is owned here rather than by a md:hidden utility on the button.
    This rule is unlayered and unlayered CSS beats every @layer, so a Tailwind
