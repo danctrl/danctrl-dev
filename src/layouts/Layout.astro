@@ -205,7 +205,7 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
 
                     <!-- Center nav links -->
                     <ul
-                        class="hidden items-center gap-8 font-mono text-sm font-medium text-gray-500 md:flex dark:text-gray-400"
+                        class="relative hidden items-center gap-8 font-mono text-sm font-medium text-gray-500 md:flex dark:text-gray-400"
                     >
                         <li>
                             <a href="#about" class="nav-link" data-section="about"
@@ -230,6 +230,10 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                                 class="nav-link"
                                 data-section="contact">Contact</a
                             >
+                        </li>
+                        <!-- Page-scroll loading bar under the links cluster -->
+                        <li class="nav-underline" aria-hidden="true">
+                            <span class="nav-underline-fill"></span>
                         </li>
                     </ul>
 
@@ -502,12 +506,14 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
             );
             sections.forEach((section) => navObserver.observe(section));
 
-            // Scroll position inside the active section, drawn as a bar
-            // under the nav link. Uses the same 40%-of-viewport probe line
-            // as the observer above, so bar and active state agree.
+            // Two progress signals for the loading bars:
+            //   --page-progress    whole-page scroll → the mobile row bar
+            //   --section-progress advances one nav-slot per section, so the
+            //                      desktop bar's edge tracks the active link
+            //                      (raw page scroll counts the hero + footer,
+            //                      so it read ~40% while still on About).
+            const NAV_SECTIONS = ["about", "projects", "skills", "contact"];
             function updateNavProgress() {
-                // Mobile has no room for per-section bars, so the header
-                // hairline shows whole-page progress instead.
                 const scrollable =
                     document.documentElement.scrollHeight - window.innerHeight;
                 document.documentElement.style.setProperty(
@@ -515,28 +521,49 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                     String(scrollable > 0 ? window.scrollY / scrollable : 0),
                 );
 
-                const active = document.querySelector<HTMLElement>(
-                    ".nav-link.active[data-section]",
+                const secs = NAV_SECTIONS.map((id) =>
+                    document.getElementById(id),
+                ).filter((s): s is HTMLElement => s !== null);
+                if (!secs.length) return;
+                const vh = window.innerHeight;
+                // Probe line 40% down the viewport — the same line the active
+                // nav observer uses, so bar edge and active link agree.
+                const probe = window.scrollY + vh * 0.4;
+                const tops = secs.map(
+                    (s) => s.getBoundingClientRect().top + window.scrollY,
                 );
-                document
-                    .querySelectorAll<HTMLElement>(".nav-link[data-section]")
-                    .forEach((l) => {
-                        if (l !== active)
-                            l.style.setProperty("--nav-progress", "0");
-                    });
-                if (!active) return;
-                const section = document.getElementById(
-                    active.dataset.section ?? "",
+                // Slot boundaries: each section's top, then one final boundary
+                // at the page's end (the probe value at max scroll). The last
+                // section fills its slot against that, so the bar hits 100% at
+                // the bottom — the probe line can't reach the last section's
+                // own bottom (footer + the lower 60% of the viewport are below
+                // it), which left the bar unfinished at the footer.
+                const pageEndProbe =
+                    document.documentElement.scrollHeight - vh + vh * 0.4;
+                const bounds = tops.concat([
+                    Math.max(pageEndProbe, tops[tops.length - 1] + 1),
+                ]);
+                let frac = secs.length; // past the last boundary → full bar
+                if (probe <= bounds[0]) {
+                    frac = 0;
+                } else {
+                    for (let i = 0; i < secs.length; i++) {
+                        if (probe < bounds[i + 1]) {
+                            const span = Math.max(bounds[i + 1] - bounds[i], 1);
+                            frac =
+                                i +
+                                Math.min(
+                                    Math.max((probe - bounds[i]) / span, 0),
+                                    1,
+                                );
+                            break;
+                        }
+                    }
+                }
+                document.documentElement.style.setProperty(
+                    "--section-progress",
+                    String(Math.min(Math.max(frac / secs.length, 0), 1)),
                 );
-                if (!section) return;
-                const rect = section.getBoundingClientRect();
-                if (rect.height === 0) return;
-                const probe = window.innerHeight * 0.4;
-                const progress = Math.min(
-                    Math.max((probe - rect.top) / rect.height, 0),
-                    1,
-                );
-                active.style.setProperty("--nav-progress", String(progress));
             }
 
             let progressTicking = false;
@@ -553,6 +580,13 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 passive: true,
             });
             window.addEventListener("resize", scheduleNavProgress);
+            // Section tops and total scroll length shift without a scroll or
+            // resize event too — late images, font swaps, a section growing —
+            // so recompute whenever the document's box changes.
+            if ("ResizeObserver" in window) {
+                new ResizeObserver(scheduleNavProgress).observe(document.body);
+            }
+            window.addEventListener("load", scheduleNavProgress);
             updateNavProgress();
 
             // Anchor navigation: longer, eased glide instead of the browser's
@@ -573,11 +607,37 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 if (scrollAnimation) cancelAnimationFrame(scrollAnimation);
                 scrollAnimation = 0;
             }
-            // Any manual input wins over the animation
+
+            // While a link glide runs — and for a short grace period after it
+            // settles — the header is pinned to its floating state and stops
+            // reading window.scrollY. As a programmatic scroll ends, Chromium
+            // nudges scrollY toward the top for a frame or two (scroll
+            // anchoring); the live read then flashed the header back to its
+            // at-top state and popped the wide CV button. Safari/Firefox don't.
+            // Every link target sits below the hero, so floating is always
+            // correct here.
+            let navigating = false;
+            let navEndTimer = 0;
+            function endNavigation() {
+                navigating = false;
+                if (navEndTimer) {
+                    clearTimeout(navEndTimer);
+                    navEndTimer = 0;
+                }
+                syncHeaderState();
+            }
+
+            // Any manual input wins over the animation and hands scroll state
+            // straight back to the live reading.
             ["wheel", "touchstart", "keydown"].forEach((evt) =>
-                window.addEventListener(evt, cancelScrollAnimation, {
-                    passive: true,
-                }),
+                window.addEventListener(
+                    evt,
+                    () => {
+                        cancelScrollAnimation();
+                        endNavigation();
+                    },
+                    { passive: true },
+                ),
             );
 
             document
@@ -605,6 +665,12 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                         }
 
                         cancelScrollAnimation();
+                        navigating = true;
+                        if (navEndTimer) {
+                            clearTimeout(navEndTimer);
+                            navEndTimer = 0;
+                        }
+                        syncHeaderState();
                         const from = window.scrollY;
                         const startedAt = performance.now();
 
@@ -622,6 +688,13 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                             } else {
                                 cancelScrollAnimation();
                                 history.replaceState(null, "", `#${id}`);
+                                // Stay floating a beat past the end so the
+                                // post-scroll anchoring blip can't flash the
+                                // header; manual scroll clears it immediately.
+                                navEndTimer = window.setTimeout(
+                                    endNavigation,
+                                    350,
+                                );
                             }
                         };
                         scrollAnimation = requestAnimationFrame(step);
@@ -784,40 +857,68 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 animateGlow();
             }
 
-            // Header scroll state — sentinel-driven, no scroll listener.
-            // Two sentinels, three states:
+            // Header scroll state. Three states:
             //   at top            → flat bar, no surface (sits in the hero)
             //   scrolling in hero → hidden, slid out past the top edge
             //   past the hero     → floating rounded bar
-            // The nav sentinel spans 78vh so the header returns a little before
-            // About arrives. CSS handles every transition; reduced-motion is
-            // covered by the global transition override in global.css.
+            // State is derived from live window.scrollY, NOT from the
+            // IntersectionObserver entry. Chromium can deliver a stale entry
+            // after the fast programmatic nav glide, which flipped the header
+            // back to its at-top state for a beat and popped the wide CV button
+            // (Firefox/Safari batch differently, so it was Chromium-only). The
+            // sentinels stay as cheap change triggers; a throttled scroll
+            // listener is the safety net so the state is always authoritative.
             const siteHeader = document.getElementById("site-header");
             const navSentinel = document.getElementById("nav-sentinel");
             const topSentinel = document.getElementById("top-sentinel");
 
-            if (siteHeader && navSentinel) {
-                new IntersectionObserver(
-                    ([entry]) => {
-                        siteHeader.dataset.scrolled = String(
-                            !entry.isIntersecting,
-                        );
-                    },
-                    { threshold: 0 },
-                ).observe(navSentinel);
+            function syncHeaderState() {
+                if (!siteHeader) return;
+                if (navigating) {
+                    // Pinned to floating during a link glide — see endNavigation.
+                    siteHeader.dataset.scrolled = "true";
+                    siteHeader.dataset.atTop = "false";
+                    return;
+                }
+                const y = window.scrollY;
+                // Sentinel heights are the thresholds: nav spans 78vh, top 96px.
+                const navH = navSentinel
+                    ? navSentinel.offsetHeight
+                    : window.innerHeight * 0.78;
+                const topH = topSentinel ? topSentinel.offsetHeight : 96;
+                siteHeader.dataset.scrolled = String(y >= navH);
+                const atTop = y < topH;
+                siteHeader.dataset.atTop = String(atTop);
+                // Header slides away mid-hero — don't let an open menu ride it
+                // offscreen.
+                if (!atTop) setMenuOpen(false);
             }
 
-            if (siteHeader && topSentinel) {
-                new IntersectionObserver(
-                    ([entry]) => {
-                        siteHeader.dataset.atTop = String(entry.isIntersecting);
-                        // Header slides away mid-hero — don't let an open
-                        // menu ride it offscreen.
-                        if (!entry.isIntersecting) setMenuOpen(false);
-                    },
-                    { threshold: 0 },
-                ).observe(topSentinel);
+            if (siteHeader && navSentinel) {
+                new IntersectionObserver(syncHeaderState, {
+                    threshold: 0,
+                }).observe(navSentinel);
             }
+            if (siteHeader && topSentinel) {
+                new IntersectionObserver(syncHeaderState, {
+                    threshold: 0,
+                }).observe(topSentinel);
+            }
+
+            let headerTicking = false;
+            window.addEventListener(
+                "scroll",
+                () => {
+                    if (headerTicking) return;
+                    headerTicking = true;
+                    requestAnimationFrame(() => {
+                        headerTicking = false;
+                        syncHeaderState();
+                    });
+                },
+                { passive: true },
+            );
+            syncHeaderState();
         </script>
 
         <!-- Cloudflare Web Analytics -->

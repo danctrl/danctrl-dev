@@ -433,7 +433,10 @@ html.theme-transition *::after {
   filter: brightness(2);
 }
 
-/* Nav link – hover: underline grows in */
+/* Nav links. When the header floats (data-scrolled) the shared loading bar
+   under the cluster (.nav-underline) is the indicator, so per-link underlines
+   stay off. At the top — flat, non-floating header — the bar is hidden, so the
+   hover underline comes back. */
 .nav-link {
   position: relative;
   padding-bottom: 2px;
@@ -449,15 +452,17 @@ html.theme-transition *::after {
   height: 1.5px;
   background-color: currentColor;
   border-radius: 1px;
-  transition: width 0.3s ease, left 0.3s ease;
   opacity: 0.4;
+  transition:
+    width 0.3s ease,
+    left 0.3s ease;
 }
 
 .nav-link:hover {
   color: var(--color-ink);
 }
 
-.nav-link:hover::after {
+.site-header:not([data-scrolled="true"]) .nav-link:hover::after {
   width: 100%;
   left: 0;
 }
@@ -466,51 +471,47 @@ html.theme-transition *::after {
   color: #ffffff;
 }
 
-/* Nav link – active: emerald text + scroll progress bar underneath.
-   ::after is the track, ::before the fill; the fill's width follows
-   --nav-progress (0…1), written by the scroll handler in Layout.astro. */
 .nav-link.active {
   color: var(--color-accent);
-}
-
-.nav-link.active::after {
-  width: 100%;
-  left: 0;
-  bottom: -6px;
-  height: 2px;
-  border-radius: 1px;
-  background-color: var(--color-accent);
-  opacity: 0.25;
-}
-
-.nav-link.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  height: 2px;
-  width: calc(var(--nav-progress, 0) * 100%);
-  border-radius: 1px;
-  background-color: var(--color-accent);
-}
-
-/* Contact is short — a progress fill would race across in a few hundred
-   pixels, so show a solid bar instead. */
-.nav-link.active[data-section="contact"]::after {
-  opacity: 1;
-}
-
-.nav-link.active[data-section="contact"]::before {
-  display: none;
 }
 
 .dark .nav-link.active {
   color: var(--color-accent);
 }
 
-.dark .nav-link.active::after,
-.dark .nav-link.active::before {
+/* Loading bar beneath the desktop nav links: page-scroll progress, green fill
+   on a faint track, spanning the links cluster. Lives inside the links <ul>,
+   which is hidden below md, so it is desktop-only for free. */
+.nav-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background-color: var(--color-hairline);
+  /* It reads as a scroll indicator, so it stays hidden in the hero and reveals
+     once the header is floating — no stray line under the links at the top. */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dark .nav-underline {
+  background-color: var(--color-hairline-dark);
+}
+
+.site-header[data-scrolled="true"] .nav-underline {
+  opacity: 1;
+}
+
+.nav-underline-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--section-progress, 0) * 100%);
+  border-radius: inherit;
   background-color: var(--color-accent);
+  transition: width 0.15s linear;
 }
 
 /* Avatar hover – glow + green border */
@@ -748,6 +749,8 @@ html.theme-transition *::after {
   background-color: var(--color-accent);
 }
 
+/* Mobile only: the row's-bottom bar is the mobile progress/divider. Desktop
+   shows the loading bar under the nav links instead (.nav-underline). */
 @media (min-width: 768px) {
   .header-progress {
     display: none;
