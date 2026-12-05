@@ -1,6 +1,6 @@
 # CLAUDE.md – Website von Daniel Guntermann (danctrl.dev)
 
-Gemeinsames Projekt von **Dan** (Code, Infrastruktur) und **Nastja** (Design, Figma). Dieses File lesen beide Claude-Instanzen. Bitte aktuell halten.
+Gemeinsames Projekt von **Dan** (Code, Infrastruktur) und **Nastia** (Design, Figma). Dieses File lesen beide Claude-Instanzen. Bitte aktuell halten.
 
 ## Stack
 - Astro 5 (statisch) + Tailwind CSS 4, TypeScript wo sinnvoll, kein React/Vue ohne Grund
@@ -18,14 +18,14 @@ Design-first, langfristiger Neuaufbau. Vollständiger Stand, Seitenstruktur, Pha
 - Der ältere Stand (Emerald, Dark-first, JetBrains Mono) ist überholt; Details stehen in der Git-Historie.
 
 ## Single Source of Truth
-- **Design:** Figma-Datei „Dan-Website“ (Nastja besitzt sie). Variablen und Komponenten dort sind maßgeblich.
+- **Design:** Figma-Datei „Dan-Website“ (Nastia besitzt sie). Variablen und Komponenten dort sind maßgeblich.
 - **Tokens:** Fließen nur in eine Richtung, Figma -> Code (`src/styles/global.css`). Tokens nie im Code erfinden oder zweimal pflegen; fehlt eins, in Figma ergänzen lassen.
 - **Komponentennamen** in Figma und `src/components/` gleich halten (`Header`, `Hero`, ...).
 - `design/` enthält Mockups und Notizen, `docs/` technische Doku (z. B. `docs/grid-system.md`).
 
 ## Arbeitsweise
 - Teamregeln und 1x1 (Git, CLI, Begriffe): `docs/TEAM-GUIDE.md`
-- Branches: `main` (Produktion, nur per Pull Request), `dan`, `nastja`. Details in `WORKFLOW.md`.
+- Branches: `main` (Produktion, nur per Pull Request), `dan`, `nastia`. Details in `WORKFLOW.md`.
 - Vor jeder Session `git pull`. Kleine, beschreibende Commits (`feat:`, `fix:`, `style:`, `docs:`).
 - Vor dem Commit: `npx astro check` und `npm run build` müssen laufen.
 - Nie committen: `.env`, Tokens, Zugangsdaten, `.claude/settings.local.json`.
