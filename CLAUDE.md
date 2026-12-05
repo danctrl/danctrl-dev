@@ -9,11 +9,12 @@ Gemeinsames Projekt von **Dan** (Code, Infrastruktur) und **Nastja** (Design, Fi
 - Befehle: `npm install`, `npm run dev`, `npm run build`, `npx astro check`
 
 ## Neues Konzept (Redesign, Dez 2026)
-Design-first, langfristiger Neuaufbau. Ziele: Barrierefreiheit, UX/Storytelling, Design Tokens, wiederverwendbare Komponenten.
-- Typografie: Nippo (Fontshare)
-- Farbwelt: Navy / Eisblau, Grain und Grid (Referenz: str8fire.io)
-- Zielgruppe: Recruiter und Engineering-Teams (Junior DevOps / Platform Engineering)
-- Sprache der Seite: Englisch. Doku in diesem Repo: Deutsch oder Englisch.
+Design-first, langfristiger Neuaufbau. Vollständiger Stand, Seitenstruktur, Phasen und offene Fragen: **`design/danctrl-handoff.md`** (zuerst lesen).
+- **Schrift:** H1 und Datenzahlen Nippo Regular (Fontshare Free Font License, Web-Embedding-Lizenz prüfen); H2, H3, Fließtext, Captions Hanken Grotesk; Labels JetBrains Mono (sentence case, nie schwerer als Regular)
+- **Skala:** H1 96, H2 52, H3 32, Body 28, Label 24, Daten 72; Tracking bei großen Größen enger; Betonung über Deckkraft (100 % Headlines, 82 % Text, 68 % Labels)
+- **Farben:** Ice `#D5F6FE` (primär), Navy `#111328` / `#06070D` (sekundär), Deckkraftstufen 4-64 %; Referenz str8fire.io; Grain und Grid als Klassen
+- **Stimmung:** dunkles Navy, eisblaue Typo, sichtbares Grid, dezenter Grain
+- **Ziel:** Junior DevOps / Platform Engineering; Seite auf Englisch (EN + DE offen)
 - Der ältere Stand (Emerald, Dark-first, JetBrains Mono) ist überholt; Details stehen in der Git-Historie.
 
 ## Single Source of Truth
