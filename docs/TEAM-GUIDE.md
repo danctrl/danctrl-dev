@@ -1,12 +1,12 @@
 # Team Guide: danctrl-dev
 
-How Dan and Nastja work together on this site. Keep it short, keep it true. If reality changes, change this file in the same pull request.
+How Dan and Nastia work together on this site. Keep it short, keep it true. If reality changes, change this file in the same pull request.
 
 ## 1. The setup in one picture
 
 ```
-Figma (design, Nastja)  --tokens-->  Repo on GitHub  --auto-->  Cloudflare Pages
-                                      main / dan / nastja         main = danctrl.dev
+Figma (design, Nastia)  --tokens-->  Repo on GitHub  --auto-->  Cloudflare Pages
+                                      main / dan / nastia         main = danctrl.dev
                                                                   other branches = preview URLs
 ```
 
@@ -21,7 +21,7 @@ Figma (design, Nastja)  --tokens-->  Repo on GitHub  --auto-->  Cloudflare Pages
 |---|---|---|---|
 | `main` | Production, always working | merge via PR only | yes (danctrl.dev) |
 | `dan` | Dan's working branch | Dan | preview URL |
-| `nastja` | Nastja's working branch | Nastja | preview URL |
+| `nastia` | Nastia's working branch | Nastia | preview URL |
 
 Short-lived extra branches are fine for bigger things (`feat/hero`, `fix/mobile-nav`). Delete them after merging.
 
@@ -41,7 +41,7 @@ Rule of thumb: pull before you start, push before you stop. Do not leave work on
 - **Main is always shippable.** If it would embarrass us live, it does not go to `main`.
 - **Small and often.** Many small pull requests beat one huge one. Aim for changes someone can review in 10 minutes.
 - **Say what you touch.** Drop a line in the chat before editing a shared file (global styles, layout, tokens). Two people in one file is how conflicts happen.
-- **Ownership, not gatekeeping.** Nastja leads design (Figma, tokens, `design/`), Dan leads code and infrastructure (`src/` logic, `functions/`, CI). Either can change the other's area, but talk first and review afterwards.
+- **Ownership, not gatekeeping.** Nastia leads design (Figma, tokens, `design/`), Dan leads code and infrastructure (`src/` logic, `functions/`, CI). Either can change the other's area, but talk first and review afterwards.
 - **Review kindly and specifically.** Say what is good, say what to change and why. Questions beat orders. "Looks fine" is not a review: open the preview.
 - **Be honest about status.** "Stuck", "unsure" and "I broke something" are normal sentences. Fixing fast beats hiding.
 - **Credit and consent.** Fonts, images and code from others only with a valid license. Note the source and license in the PR (see section 8).
@@ -89,7 +89,7 @@ Review rule: for normal changes, one quick look by the other person or a self-re
 |---|---|
 | Get the repo | `git clone git@github.com:danctrl/danctrl-dev.git` |
 | What changed? | `git status` and `git diff` |
-| Switch branch | `git checkout nastja` |
+| Switch branch | `git checkout nastia` |
 | Update from main | `git pull origin main` |
 | Stage and commit | `git add -A` then `git commit -m "style: tighten hero spacing"` |
 | Push | `git push` |

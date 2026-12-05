@@ -37,7 +37,7 @@ npm run dev
 
 6. Click **Save and Deploy**.
 
-Every push to `main` deploys to production; every other branch (`dan`, `nastja`) gets a preview URL. Deployment is done by Cloudflare Pages itself, not by GitHub Actions (CI only checks the build).
+Every push to `main` deploys to production; every other branch (`dan`, `nastia`) gets a preview URL. Deployment is done by Cloudflare Pages itself, not by GitHub Actions (CI only checks the build).
 
 Team handbook (workflow, ethics, Git/CLI basics, glossary): [`docs/TEAM-GUIDE.md`](docs/TEAM-GUIDE.md).
 
