@@ -24,6 +24,7 @@ Design-first, langfristiger Neuaufbau. Vollständiger Stand, Seitenstruktur, Pha
 - `design/` enthält Mockups und Notizen, `docs/` technische Doku (z. B. `docs/grid-system.md`).
 
 ## Arbeitsweise
+- Teamregeln und 1x1 (Git, CLI, Begriffe): `docs/TEAM-GUIDE.md`
 - Branches: `main` (Produktion, nur per Pull Request), `dan`, `nastja`. Details in `WORKFLOW.md`.
 - Vor jeder Session `git pull`. Kleine, beschreibende Commits (`feat:`, `fix:`, `style:`, `docs:`).
 - Vor dem Commit: `npx astro check` und `npm run build` müssen laufen.

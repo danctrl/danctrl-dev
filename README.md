@@ -23,7 +23,7 @@ npm run dev
 
 1. Push this repo to GitHub (already done).
 2. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the `danctrl-portfolio` repository.
+3. Select the `danctrl-dev` repository.
 4. Set the build configuration:
    - **Framework preset:** Astro
    - **Build command:** `npm run build`
@@ -37,7 +37,9 @@ npm run dev
 
 6. Click **Save and Deploy**.
 
-Every push to `master` triggers an automatic redeploy.
+Every push to `main` deploys to production; every other branch (`dan`, `nastja`) gets a preview URL. Deployment is done by Cloudflare Pages itself, not by GitHub Actions (CI only checks the build).
+
+Team handbook (workflow, ethics, Git/CLI basics, glossary): [`docs/TEAM-GUIDE.md`](docs/TEAM-GUIDE.md).
 
 ## Project Structure
 
