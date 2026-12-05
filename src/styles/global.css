@@ -136,37 +136,28 @@ html.theme-transition *::after {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
 }
 
-/* Noise texture – dark mode only */
-.dark .dot-grid {
-  position: relative;
-}
-
-.dark .dot-grid::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-
 /* Dot grid background – light mode only */
 :root:not(.dark) .dot-grid {
   background-image: radial-gradient(circle, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-/* Hero gradient overlay (subtle emerald glow) */
-.hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent-rgb) / 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(var(--accent-rgb) / 0.05) 0%, transparent 70%);
+/* Site grain: static film-grain noise over the whole page instead of a
+   colour glow. Fixed and behind content (z -1), so it never scrolls, never
+   catches clicks, and opaque panels stay clean. One tile per theme (white
+   noise on dark, black on light); values tuned with the dev grain panel. */
+.site-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 510px 510px;
+  opacity: 0.21;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.01' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-:root:not(.dark) .hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent-rgb) / 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 30% 60%, rgb(var(--accent-rgb) / 0.03) 0%, transparent 70%);
+:root:not(.dark) .site-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.01' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Panel utility — opaque surface + hairline. Deliberately not glass: a
@@ -315,43 +306,203 @@ html.theme-transition *::after {
   border-color: rgb(var(--accent-light-rgb) / 0.5);
 }
 
-/* Timeline gradient line (pseudo-element to avoid border-image conflicts) */
-.timeline-line {
+/* ═════════════════════════════════════════════════════════════
+   GRID SYSTEM  (rules: docs/grid-system.md)
+   12 columns, 1.5rem gutter, 64rem max. No cards, no pills, no shadows,
+   no radii: structure comes from columns and 1px rules only.
+   Section  = .g        (12-col page grid)
+   Rail     = .g-rail   (cols 1-3: label, sticky)   Main = .g-main (cols 4-12)
+   Row      = .g-row    (9-col sub-grid inside .g-main, ruled on top)
+   Cells    = .g-c3 / .g-c6 / .g-c9  (full width below md)
+   ═════════════════════════════════════════════════════════════ */
+:root {
+  --g-gutter: 1.5rem;
+  --g-rule: rgb(0 0 0 / 0.16);
+}
+.dark {
+  --g-rule: rgb(255 255 255 / 0.16);
+}
+
+.g {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g-gutter);
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.g-rail,
+.g-main {
+  grid-column: 1 / -1;
+}
+
+.g-rail {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .g-rail {
+    grid-column: 1 / span 3;
+    margin-bottom: 0;
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+  .g-main {
+    grid-column: 4 / -1;
+  }
+}
+
+/* Section label: the only heading style above rows. */
+.g-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.g-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--g-gutter);
+  row-gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--g-rule);
   position: relative;
 }
 
-.timeline-line::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: linear-gradient(to bottom, var(--color-accent), #d1d5db);
+.g-row:last-child {
+  border-bottom: 1px solid var(--g-rule);
 }
 
-.dark .timeline-line::before {
-  background: linear-gradient(to bottom, var(--color-accent), #374151);
+.g-c3,
+.g-c6,
+.g-c9 {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
-/* Timeline dot – bulletproof centering: same left: 0 as the line, transform centers it */
-.timeline-dot {
-  left: 0;
-  width: 14px;
-  height: 14px;
-  transform: translateX(-50%);
+@media (min-width: 768px) {
+  .g-c3 { grid-column: span 3; }
+  .g-c6 { grid-column: span 6; }
+  .g-c9 { grid-column: span 9; }
 }
 
-/* Timeline dot hover glow */
-.timeline-entry .timeline-dot {
-  transition: background-color 0.12s ease-out, box-shadow 0.12s ease-out;
+/* Row title / body / meta: one style each, no variants. */
+.g-title {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
-.timeline-entry:has(.section-card:hover) .timeline-dot,
-.timeline-dot.astronaut-near {
+.g-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(107 114 128);
+}
+
+.dark .g-text {
+  color: rgb(156 163 175);
+}
+
+.g-meta {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: rgb(107 114 128);
+}
+
+.dark .g-meta {
+  color: rgb(156 163 175);
+}
+
+/* Inline list: plain text separated by a middle dot instead of pills. */
+.g-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-list > li {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.g-list > li:not(:last-child)::after {
+  content: "\00b7";
+  margin-inline: 0.6em;
+  color: rgb(156 163 175);
+}
+
+/* Bullet list inside a row: en dash, no dots. */
+.g-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-bullets > li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+}
+
+.g-bullets > li::before {
+  content: "\2013";
+  color: rgb(156 163 175);
+}
+
+/* Linked rows: the title takes the accent, nothing moves. */
+.g-row--link {
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.g-row--link:hover .g-title {
+  color: var(--color-accent);
+}
+
+.g-row--link .g-arrow {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.g-row--link:hover .g-arrow {
+  opacity: 1;
+}
+
+/* Text link: underline in the accent, no box. */
+.g-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.g-link:hover {
+  color: var(--color-accent);
+}
+
+/* Marker square before a meta value; also the astronaut's hook
+   (.timeline-dot / .astronaut-near are read by Astronaut.astro). */
+.g-marker {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
+  background-color: var(--g-rule);
+  transition: background-color 0.12s ease-out;
+}
+
+.g-row:hover .g-marker,
+.g-marker.astronaut-near {
   background-color: var(--color-accent);
-  box-shadow: 0 0 20px rgb(var(--accent-rgb) / 0.3);
 }
 
 /* Scroll fade-in animation (default: from bottom) */
@@ -376,61 +527,6 @@ html.theme-transition *::after {
 .fade-in-left.is-visible {
   opacity: 1;
   transform: translateX(0);
-}
-
-/* Cursor glow */
-.cursor-glow {
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.1) 0%, transparent 70%);
-  filter: blur(40px);
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease;
-  opacity: 0;
-}
-
-.cursor-glow.is-active {
-  opacity: 1;
-}
-
-:root:not(.dark) .cursor-glow {
-  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.18) 0%, transparent 70%);
-}
-
-/* Floating geometric shapes */
-@keyframes float-drift {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate(15px, -20px) rotate(5deg);
-  }
-  50% {
-    transform: translate(-10px, -35px) rotate(-3deg);
-  }
-  75% {
-    transform: translate(20px, -15px) rotate(4deg);
-  }
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-}
-
-.floating-shape {
-  animation: float-drift 20s ease-in-out infinite;
-}
-
-.draggable-shape {
-  transition: opacity 0.2s ease, filter 0.2s ease;
-}
-
-.draggable-shape:hover {
-  opacity: 1;
-  filter: brightness(2);
 }
 
 /* Nav links. When the header floats (data-scrolled) the shared loading bar
@@ -543,30 +639,6 @@ html.theme-transition *::after {
   }
 }
 
-/* Skill pills – opaque chip, accent hairline on hover */
-.skill-pill {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-hairline);
-  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.06);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.skill-pill:hover {
-  border-color: rgb(var(--accent-light-rgb) / 0.4);
-  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.06);
-}
-
-.dark .skill-pill {
-  background-color: var(--color-surface-dark);
-  border-color: var(--color-hairline-dark);
-  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.4);
-}
-
-.dark .skill-pill:hover {
-  border-color: rgb(var(--accent-light-rgb) / 0.4);
-  box-shadow: 0 1px 2px rgb(var(--void-rgb) / 0.4);
-}
-
 /* ─────────────────────────────────────────────────────────────
    Reduced motion
    Honour the OS-level "reduce motion" setting: kill the ambient
@@ -589,20 +661,6 @@ html.theme-transition *::after {
   .fade-in-left {
     opacity: 1;
     transform: none;
-  }
-
-  /* Ambient decoration: no drift, no glow follow, no hover lift. */
-  .floating-shape {
-    animation: none;
-  }
-
-  /* Drag engine is disabled, so drop the grab affordance. */
-  .draggable-shape {
-    cursor: default;
-  }
-
-  .cursor-glow {
-    display: none;
   }
 
   .avatar-wrap:hover {

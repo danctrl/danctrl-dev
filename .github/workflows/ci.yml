@@ -1,10 +1,9 @@
-name: CI / Deploy
+name: CI (Build check; Deploy läuft über Cloudflare Pages Git-Integration)
 
 on:
   push:
-    branches: [master]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   # ─── Build & Type-check ──────────────────────────────────────────────────────
@@ -30,55 +29,3 @@ jobs:
 
       - name: Build
         run: npm run build
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          retention-days: 1
-
-  # ─── Deploy to Cloudflare Pages ──────────────────────────────────────────────
-  deploy:
-    name: Deploy to Cloudflare Pages
-    runs-on: ubuntu-latest
-    needs: build
-    permissions:
-      contents: read
-      deployments: write
-      pull-requests: write
-
-    steps:
-      # Checkout needed so wrangler.toml + functions/ are present
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/
-
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        uses: cloudflare/wrangler-action@v5
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4.67.0"
-          # Run from repo root — wrangler.toml defines pages_build_output_dir=dist
-          # and wrangler picks up functions/ automatically
-          command: wrangler pages deploy dist/ --project-name=danctrl-portfolio ${{ github.ref == 'refs/heads/master' && '--branch=master' || '' }}
-
-      - name: Comment Preview URL on PR
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const url = '${{ steps.deploy.outputs.deployment-url }}';
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: `### Preview deployed\n\n🔗 ${url}`
-            });

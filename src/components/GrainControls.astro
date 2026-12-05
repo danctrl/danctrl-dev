@@ -1,0 +1,122 @@
+---
+// Dev-only tuning panel for the site grain. Rendered only when
+// import.meta.env.DEV (see Layout.astro), so it never ships to production.
+---
+
+<div id="grain-controls" class="grain-controls" data-open="true">
+  <button type="button" id="gc-toggle" aria-expanded="true">Grain</button>
+  <div class="gc-body">
+    <label>Opacity <output id="gc-o-v"></output>
+      <input id="gc-o" type="range" min="0" max="0.5" step="0.01" /></label>
+    <label>Fineness <output id="gc-f-v"></output>
+      <input id="gc-f" type="range" min="0.2" max="1.5" step="0.01" /></label>
+    <label>Tile size <output id="gc-s-v"></output>
+      <input id="gc-s" type="range" min="60" max="600" step="10" /></label>
+    <div class="gc-row">
+      <button type="button" id="gc-reset">Reset</button>
+      <button type="button" id="gc-copy">Copy CSS</button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .grain-controls {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    width: 210px;
+    font: 12px/1.3 ui-monospace, monospace;
+    color: #e5e7eb;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .grain-controls button {
+    font: inherit;
+    color: inherit;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .grain-controls label {
+    display: block;
+    margin-top: 8px;
+  }
+  .grain-controls output {
+    float: right;
+    color: #10b981;
+  }
+  .grain-controls input {
+    width: 100%;
+    accent-color: #10b981;
+  }
+  .gc-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .grain-controls[data-open="false"] .gc-body {
+    display: none;
+  }
+</style>
+
+<script>
+  const KEY = "grain-controls-v2";
+  const DEFAULTS = { o: 0.21, f: 1.01, s: 510 };
+  const root = document.documentElement;
+  const panel = document.getElementById("grain-controls")!;
+  const el = () => document.querySelector<HTMLElement>(".site-grain");
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const inputs = { o: $("gc-o"), f: $("gc-f"), s: $("gc-s") };
+  let v = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+
+  function tile(freq: number, dark: boolean) {
+    const c = dark ? 1 : 0;
+    const svg =
+      `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'>` +
+      `<feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='2' stitchTiles='stitch'/>` +
+      `<feColorMatrix values='0 0 0 0 ${c} 0 0 0 0 ${c} 0 0 0 0 ${c} 0 0 0 .55 0'/></filter>` +
+      `<rect width='100%' height='100%' filter='url(#n)'/></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+
+  function apply() {
+    const g = el();
+    if (!g) return;
+    const dark = root.classList.contains("dark");
+    g.style.backgroundImage = tile(v.f, dark);
+    g.style.backgroundSize = `${v.s}px ${v.s}px`;
+    g.style.opacity = String(v.o);
+    for (const k of ["o", "f", "s"] as const) {
+      inputs[k].value = String(v[k]);
+      document.getElementById(`gc-${k}-v`)!.textContent = String(v[k]);
+    }
+    localStorage.setItem(KEY, JSON.stringify(v));
+  }
+
+  for (const k of ["o", "f", "s"] as const) {
+    inputs[k].addEventListener("input", () => {
+      v[k] = parseFloat(inputs[k].value);
+      apply();
+    });
+  }
+  document.getElementById("gc-reset")!.addEventListener("click", () => {
+    v = { ...DEFAULTS };
+    apply();
+  });
+  document.getElementById("gc-copy")!.addEventListener("click", () => {
+    const css = `opacity: ${v.o};\nbackground-size: ${v.s}px;\nbaseFrequency: ${v.f};`;
+    navigator.clipboard.writeText(css);
+  });
+  document.getElementById("gc-toggle")!.addEventListener("click", () => {
+    const open = panel.dataset.open !== "true";
+    panel.dataset.open = String(open);
+  });
+  // Re-tint the noise when the theme toggles.
+  new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ["class"] });
+  apply();
+</script>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>danctrl.dev — editorial mockup</title>
+<style>
+:root{--bg:#F6F4EF;--ink:#14181A;--mute:#5E665F;--line:#D9D6CC;--acc:#059669;--soft:#E9E6DC}
+html.dark{--bg:#0E1210;--ink:#EEF1EC;--mute:#8E9A91;--line:#25302A;--acc:#10B981;--soft:#17201B}
+:root{--on:#fff}html.dark{--on:#0B0F0D}
+html[data-a=petrol]{--acc:#0F766E}html.dark[data-a=petrol]{--acc:#2DD4BF}
+html[data-a=ink]{--acc:#1E3A5F}html.dark[data-a=ink]{--acc:#7FA6D9}
+html[data-a=ocker]{--acc:#B45309}html.dark[data-a=ocker]{--acc:#F59E0B}
+.sw{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;background:var(--soft);border:1px solid var(--line);padding:6px;border-radius:99px;z-index:9;font:12px ui-monospace,monospace}
+.sw button{border:0;border-radius:99px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer;font:inherit}
+.sw button.on{background:var(--acc);color:var(--on)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif}
+.serif{font-family:"Iowan Old Style","Charter","Source Serif Pro",Georgia,serif}
+.mono{font:13px ui-monospace,"JetBrains Mono",monospace;letter-spacing:.02em}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+header b{font:700 18px ui-monospace,monospace}
+header b span{color:var(--acc)}
+header nav a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;padding:72px 0 64px;align-items:center}
+.eyebrow{color:var(--acc)}
+h1{font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 20px}
+h1 em{font-style:italic;color:var(--acc)}
+.lead{color:var(--mute);max-width:46ch}
+.links{margin-top:28px;display:flex;gap:24px;align-items:center}
+.cta{background:var(--acc);color:var(--on);padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+.txt{color:var(--ink);font-size:15px;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.photo{aspect-ratio:4/5;background:var(--soft);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;color:var(--mute);text-align:center;padding:24px}
+section{border-top:1px solid var(--line);padding:56px 0}
+h2{font-weight:500;font-size:28px;letter-spacing:-.01em;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:28px}
+.two h3{font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:8px}
+.two p{color:var(--mute)}
+/* projects as an index, not cards */
+.idx a{display:grid;grid-template-columns:1.2fr 2fr auto;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}
+.idx a:first-child{border-top:1px solid var(--line);margin-top:24px}
+.idx a:hover strong{color:var(--acc)}
+.idx strong{font:500 20px "Iowan Old Style",Georgia,serif}
+.idx span{color:var(--mute);font-size:15px}
+.idx .mono{color:var(--mute)}
+@media(max-width:620px){.idx a{grid-template-columns:1fr;gap:4px}}
+.cert{display:flex;gap:16px;align-items:center;background:var(--soft);border-left:3px solid var(--acc);padding:16px 20px;margin-top:24px;font-size:15px;color:var(--mute)}
+.cert b{color:var(--ink)}
+</style>
+<script>if(location.hash=="#dark")document.documentElement.classList.add("dark")</script>
+<div class="sw"><button data-a="emerald">emerald</button><button data-a="petrol">petrol</button><button data-a="ink">ink</button><button data-a="ocker">ocker</button><button id="m">dark</button></div>
+<script>
+const h=document.documentElement,b=[...document.querySelectorAll(".sw [data-a]")];
+function pick(a){h.dataset.a=a;b.forEach(x=>x.classList.toggle("on",x.dataset.a==a))}
+b.forEach(x=>x.onclick=()=>pick(x.dataset.a));
+document.getElementById("m").onclick=()=>h.classList.toggle("dark");
+pick("emerald");
+</script>
+<div class="wrap">
+<header><b>dan<span>ctrl</span></b><nav><a href="#">Work</a><a href="#">About</a><a href="#">Writing</a><a href="#">Contact</a></nav></header>
+
+<div class="hero">
+ <div>
+  <div class="eyebrow mono">Berlin · Security &amp; Business</div>
+  <h1 class="serif">I build secure systems and explain <em>why they matter</em> to the business.</h1>
+  <p class="lead">Self-hosting since 2023, studying Business Administration at HWR Berlin. I work where infrastructure, security and marketing have to talk to each other.</p>
+  <div class="links"><a class="cta" href="#">Download CV</a><a class="txt" href="#">See selected work</a></div>
+ </div>
+ <div class="photo mono">[ your photo ]<br>real, uncropped, daylight</div>
+</div>
+
+<section>
+ <h2 class="serif">Two sides, one profile</h2>
+ <div class="two">
+  <div><h3>Technology &amp; Security</h3><p>Two RHEL servers at home: Podman, Traefik, Authentik SSO, CrowdSec. Secrets scanned with gitleaks, services behind Cloudflare Tunnels. Security is the default, not an add-on.</p></div>
+  <div><h3>Business &amp; Marketing</h3><p>Social campaigns, lead generation and recruitment pipelines before tech. I can write the threat model and the pitch for why it deserves budget.</p></div>
+ </div>
+ <div class="cert"><span class="mono">IN PROGRESS</span><span><b>Security certification</b> — [name + target date goes here once chosen]</span></div>
+</section>
+
+<section>
+ <h2 class="serif">Selected work</h2>
+ <div class="idx">
+  <a href="#"><strong>Homelab</strong><span>Podman on RHEL, Traefik, Authentik, CrowdSec. Write-up with architecture diagram.</span><span class="mono">2023 →</span></a>
+  <a href="#"><strong>Smart Home</strong><span>Home Assistant in a KVM VM, 409 entities, Zigbee/Matter, automated backups.</span><span class="mono">2024</span></a>
+  <a href="#"><strong>danctrl.dev</strong><span>This site: Astro, Cloudflare Pages, CI/CD, Turnstile-protected contact form.</span><span class="mono">2025</span></a>
+  <a href="#"><strong>my kita</strong><span>Rails app for Berlin parents, Le Wagon team project.</span><span class="mono">2023</span></a>
+ </div>
+</section>
+</div>

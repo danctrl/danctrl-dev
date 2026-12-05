@@ -20,19 +20,15 @@ const categories = [
 ---
 
 <section id="skills" class="pt-20 pb-48">
-  <div class="mx-auto max-w-5xl px-6">
-    <h2 class="fade-in mb-12 font-mono text-xl font-bold text-ink sm:text-2xl dark:text-white">Skills</h2>
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+  <div class="g">
+    <div class="g-rail fade-in"><h2 class="g-label">Skills</h2></div>
+    <div class="g-main">
       {categories.map((cat, i) => (
-        <div class="fade-in" style={`transition-delay: ${i * 120}ms`}>
-          <p class="mb-3 text-xs font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-500">{cat.label}</p>
-          <div class="flex flex-wrap gap-2">
-            {cat.skills.map((skill) => (
-              <span class="skill-pill rounded-full px-3 py-1 text-sm text-gray-600 dark:text-gray-400">
-                {skill}
-              </span>
-            ))}
-          </div>
+        <div class="g-row fade-in" style={`transition-delay: ${i * 80}ms`}>
+          <p class="g-title g-c3">{cat.label}</p>
+          <ul class="g-list g-text g-c6">
+            {cat.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
         </div>
       ))}
     </div>

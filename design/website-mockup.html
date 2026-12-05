@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>danctrl.dev — website mockup v3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#F6F4EF;--ink:#14181A;--mute:#5E665F;--line:#D9D6CC;--acc:#059669;--soft:#ECE9DF;--on:#fff;--hf:"Didot","Bodoni 72",Georgia,serif;--hw:400}
+html.dark{--bg:#0E1210;--ink:#EEF1EC;--mute:#8E9A91;--line:#25302A;--acc:#10B981;--soft:#17201B;--on:#0B0F0D}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,sans-serif}
+.serif{font-family:var(--hf)}
+.mono{font:12.5px ui-monospace,"JetBrains Mono",monospace;letter-spacing:.04em}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0}
+header b{font:700 16px ui-monospace,monospace}header b span{color:var(--acc)}
+header nav a{margin-left:22px;color:var(--mute);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;padding:56px 0 72px;align-items:end}
+h1{font-weight:var(--hw);font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.015em}
+h1 em{color:var(--acc)}
+.lead{color:var(--mute);margin-top:22px;max-width:44ch}
+.row{display:flex;gap:22px;align-items:center;margin-top:28px}
+.cta{background:var(--acc);color:var(--on);padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+.txt{font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.photo{aspect-ratio:4/5;background:var(--soft);border-radius:4px;display:grid;place-items:center;color:var(--mute);text-align:center;padding:24px}
+/* proof strip: business as numbers, not adjectives */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.stats div b{display:block;font:var(--hw) 48px/1 var(--hf);color:var(--acc)}
+.stats div span{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-top:6px}
+section{padding:64px 0 0}
+h2{font:var(--hw) 34px/1.1 var(--hf);margin-bottom:6px}
+.sub{color:var(--mute);max-width:52ch}
+.idx{margin-top:24px}
+.idx a{display:grid;grid-template-columns:1.1fr 2.2fr auto;gap:24px;padding:20px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}
+.idx a:last-child{border-bottom:1px solid var(--line)}
+.idx strong{font:var(--hw) 26px var(--hf)}
+.idx a:hover strong{color:var(--acc)}
+.idx span{color:var(--mute);font-size:15px}
+@media(max-width:620px){.idx a{grid-template-columns:1fr;gap:2px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:24px}
+.cols h3{font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.cols p{color:var(--mute);font-size:16px}
+footer{padding:72px 0 48px}
+footer p{font:var(--hw) 40px/1.1 var(--hf);max-width:16em}
+footer a{color:var(--acc)}
+.t{position:fixed;right:12px;bottom:12px;border:1px solid var(--line);background:var(--soft);border-radius:99px;z-index:9}
+.t button{border:0;background:none;color:var(--ink);padding:6px 9px;font:12px ui-monospace,monospace;cursor:pointer}
+</style>
+<div class="t" style="display:flex;gap:4px;padding:4px">
+ <button onclick="document.documentElement.classList.toggle('dark')">dark</button>
+ <button onclick="f('Didot, Bodoni 72, serif',400)">didot</button><button onclick="f('ui-serif, New York, serif',500)">newyork</button><button onclick="f('Baskerville, serif',400)">baskerv.</button><button onclick="f('Avenir Next, sans-serif',500)">avenir</button><button onclick="f('Futura, sans-serif',500)">futura</button>
+<script>function f(a,w){var r=document.documentElement.style;r.setProperty('--hf',a);r.setProperty('--hw',w)}</script></div>
+<script>function f(a,w){var r=document.documentElement.style;r.setProperty('--hf',a);r.setProperty('--hw',w)}</script>
+
+<div class="wrap">
+<header><b>dan<span>ctrl</span></b><nav><a href="#">Work</a><a href="#">About</a><a href="#">Writing</a><a href="#">Contact</a></nav></header>
+
+<div class="hero">
+ <div>
+  <div class="mono" style="color:var(--acc);margin-bottom:18px">DANIEL GUNTERMANN · BERLIN</div>
+  <h1 class="serif">I run my own servers and write the <em>business case</em> for them.</h1>
+  <p class="lead">Infrastructure and security by habit, business administration by degree. Before tech: Genius Bar, paid social, recruiting. I'm looking for a role where both count.</p>
+  <div class="row"><a class="cta" href="#">Download CV</a><a class="txt" href="#">Selected work</a></div>
+ </div>
+ <div class="photo mono">[ your photo ]<br>daylight, no stock pose</div>
+</div>
+
+<div class="stats">
+ <div><b>45%</b><span>shorter Genius Bar waits through faster diagnosis</span></div>
+ <div><b>25+</b><span>qualified leads in 3 months from paid social</span></div>
+ <div><b>+40%</b><span>candidate pipeline for a recruiting client</span></div>
+ <div><b>409</b><span>entities in my self-hosted smart home</span></div>
+</div>
+
+<section>
+ <h2>Selected work</h2>
+ <p class="sub">What I built, and why it was worth building.</p>
+ <div class="idx">
+  <a href="#"><strong>Homelab</strong><span>Rootless Podman on RHEL, Traefik, Authentik SSO, CrowdSec. Running real services, with a write-up of what I'd do differently.</span><span class="mono">2023 →</span></a>
+  <a href="#"><strong>Smart Home</strong><span>Home Assistant in a KVM VM. Local-first, no cloud dependency, automated backups.</span><span class="mono">2024</span></a>
+  <a href="#"><strong>danctrl.dev</strong><span>This site. Astro on Cloudflare Pages, CI/CD, bot-protected contact form.</span><span class="mono">2025</span></a>
+ </div>
+</section>
+
+<section>
+ <h2>How I work</h2>
+ <div class="cols">
+  <div><h3>Build it myself</h3><p>I self-host what I recommend. If I can't run it, I don't pitch it.</p></div>
+  <div><h3>Secure by default</h3><p>Isolated networks, SSO, secret scanning. Security is a setup decision, not a later project.</p></div>
+  <div><h3>Explain the numbers</h3><p>Costs, risks, trade-offs in plain language, for people who sign the budget.</p></div>
+ </div>
+</section>
+
+<footer>
+ <p>Hiring for something between tech and business? <a href="#">Let's talk.</a></p>
+</footer>
+</div>

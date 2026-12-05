@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Daniel Guntermann — CV mockup v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#14181A;--mute:#5E665F;--line:#D9D6CC;--acc:#059669}
+*{box-sizing:border-box;margin:0}
+body{background:#e8e6df;font:9.3pt/1.42 system-ui,-apple-system,sans-serif;color:var(--ink)}
+.page{width:100%;max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:15mm 17mm}
+@media print{body{background:#fff}.page{margin:0}}
+.mono{font:7.5pt ui-monospace,"JetBrains Mono",monospace;letter-spacing:.05em}
+.nm{font-weight:600;text-transform:uppercase;letter-spacing:.14em}
+h1{font:400 27pt/1.08 "Instrument Serif","Didot","Bodoni 72",Georgia,serif;margin-top:8px;max-width:17em;letter-spacing:-.005em}
+h1 em{color:var(--acc)}
+.contact{color:var(--mute);margin-top:10px;display:flex;flex-wrap:wrap;gap:3px 14px}
+.sum{margin-top:10px;max-width:150mm;color:#333}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:400 19pt/1 "Instrument Serif","Didot",Georgia,serif;color:var(--acc)}
+.stats span{font-size:7.5pt;color:var(--mute);line-height:1.3;display:block;margin-top:2px}
+h2{font:600 7.5pt ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.r{display:grid;grid-template-columns:32mm 1fr;gap:10px;margin-bottom:7px}
+.r .d{color:var(--mute);padding-top:2px}.r b{font-weight:600}.r .o{color:var(--mute)}
+ul{margin:2px 0 0;padding-left:12px}li{margin-bottom:1px}li::marker{color:var(--acc)}
+.sk{display:grid;grid-template-columns:32mm 1fr;gap:10px;margin-bottom:3px}
+.sk span:first-child{font-weight:600}.sk span:last-child{color:var(--mute)}
+</style>
+<div class="page">
+ <div class="mono nm">Daniel Guntermann <span style="color:var(--acc)">/ Berlin</span></div>
+ <h1>I run my own servers and write the <em>business case</em> for them.</h1>
+ <div class="contact mono"><span>ctrl@danctrl.dev</span><span>+49 160 90294318</span><span>danctrl.dev</span><span>github.com/danctrl</span><span>linkedin.com/in/danielguntermann</span></div>
+ <p class="sum">Infrastructure and security by habit, Business Administration by degree (HWR Berlin). Before tech: Apple Genius Bar, paid social, recruiting. Looking for a role between technology and business.</p>
+ <div class="stats">
+  <div><b>45%</b><span>shorter Genius Bar waits</span></div>
+  <div><b>25+</b><span>leads in 3 months, paid social</span></div>
+  <div><b>+40%</b><span>candidate pipeline, recruiting client</span></div>
+  <div><b>75+</b><span>callers a day, vaccination hotline</span></div>
+ </div>
+
+ <h2>Experience</h2>
+ <div class="r"><div class="d mono">Mar 2023 – now</div><div><b>Freelance Technologist</b> <span class="o">· Berlin</span><ul>
+  <li>Built a rootless Podman homelab on RHEL with automated container workflows and systemd.</li>
+  <li>Set up a local-first smart home with Home Assistant OS in a virtual machine.</li>
+  <li>Built and deployed a privacy-first portfolio with CI/CD.</li></ul></div></div>
+ <div class="r"><div class="d mono">Oct 2021 – Jan 2023</div><div><b>Technical Specialist</b> <span class="o">· Apple Retail Germany</span><ul>
+  <li>Cut Genius Bar wait times by 45% by diagnosing 10–15 hardware/software cases per shift.</li>
+  <li>Explained complex issues clearly to customers in a fast-paced setting.</li></ul></div></div>
+ <div class="r"><div class="d mono">Jan – Sep 2021</div><div><b>Public Support Specialist</b> <span class="o">· Foundever</span><ul>
+  <li>Guided 75+ daily callers through the NRW COVID-19 vaccination process.</li></ul></div></div>
+ <div class="r"><div class="d mono">Nov 2020 – Jan 2021</div><div><b>Social Media Manager</b> <span class="o">· nussknagger GmbH</span><ul>
+  <li>Generated 25+ qualified leads in 3 months with Instagram and Facebook ads for 3–4 clients.</li>
+  <li>Improved campaigns with Meta Business Suite, analytics and Google Ads.</li></ul></div></div>
+ <div class="r"><div class="d mono">Jul 2018 – Oct 2019</div><div><b>Project Manager</b> <span class="o">· JobTender24 GmbH, Düsseldorf</span><ul>
+  <li>Delivered 15+ recruitment projects on time; grew a key client's pipeline by 40%.</li></ul></div></div>
+
+ <h2>Education &amp; certificates</h2>
+ <div class="r"><div class="d mono">Apr 2024 – now</div><div><b>B.A. Business Administration</b> <span class="o">· HWR Berlin</span></div></div>
+ <div class="r"><div class="d mono">[date]</div><div><b>[Certificate]</b> <span class="o">· in progress</span></div></div>
+ <div class="r"><div class="d mono">[year]</div><div><b>Full-Stack Web Developer</b> <span class="o">· Le Wagon</span></div></div>
+ <div class="r"><div class="d mono">[year]</div><div><b>State-certified English Language Correspondent</b> <span class="o">· IHK Lippe zu Detmold</span></div></div>
+
+ <h2>Skills &amp; languages</h2>
+ <div class="sk"><span>Technology</span><span>Podman, Docker, Linux (RHEL), CI/CD, GitHub Actions, TypeScript, Python</span></div>
+ <div class="sk"><span>Security</span><span>Traefik, Authentik SSO, CrowdSec, secret scanning</span></div>
+ <div class="sk"><span>Marketing</span><span>Google Ads, Meta Ads, SEO, Plausible Analytics</span></div>
+ <div class="sk"><span>Languages</span><span>German (native) · English (C1) · Spanish (basic)</span></div>
+</div>

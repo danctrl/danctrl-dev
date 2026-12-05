@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Astronaut from "../components/Astronaut.astro";
+import GrainControls from "../components/GrainControls.astro";
 
 interface Props {
     title?: string;
@@ -156,6 +157,8 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
     <body
         class="dot-grid bg-paper text-ink font-sans antialiased dark:bg-void dark:text-gray-50"
     >
+        <!-- Site-wide grain: fixed, behind all content, opaque cards stay clean -->
+        <div class="site-grain" aria-hidden="true"></div>
         {!minimal && (
         <a
             href="#hero"
@@ -390,15 +393,9 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
         </nav>
         )}
 
-        <!-- Cursor glow (desktop only) -->
         {!minimal && <Astronaut />}
+        {import.meta.env.DEV && !minimal && <GrainControls />}
         <main class="relative z-10 isolate">
-            <div
-                id="cursor-glow"
-                class="cursor-glow hidden md:block"
-                aria-hidden="true"
-            >
-            </div>
             <slot />
         </main>
 
@@ -833,44 +830,9 @@ const ogImageWide = new URL("/og-image-wide.jpg", "https://danctrl.dev");
                 .querySelectorAll(".fade-in, .fade-in-left")
                 .forEach((el) => observer.observe(el));
 
-            // Cursor glow (desktop only, no touch, no reduced-motion)
             const reduceMotion = window.matchMedia(
                 "(prefers-reduced-motion: reduce)",
             ).matches;
-            const glow = document.getElementById("cursor-glow");
-            if (glow && !("ontouchstart" in window) && !reduceMotion) {
-                let mouseX = 0;
-                let mouseY = 0;
-                let glowX = 0;
-                let glowY = 0;
-
-                document.addEventListener("mousemove", (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
-                    const target = e.target as HTMLElement;
-                    const overCard = target?.closest(".section-card, .avatar-wrap");
-                    if (overCard) {
-                        glow.classList.remove("is-active");
-                    } else if (!glow.classList.contains("is-active")) {
-                        glow.classList.add("is-active");
-                    }
-                });
-
-                document.addEventListener("mouseleave", () => {
-                    glow.classList.remove("is-active");
-                });
-
-                function animateGlow() {
-                    glowX += (mouseX - glowX) * 0.15;
-                    glowY += (mouseY - glowY) * 0.15;
-                    if (glow) {
-                        glow.style.left = glowX + "px";
-                        glow.style.top = glowY + "px";
-                    }
-                    requestAnimationFrame(animateGlow);
-                }
-                animateGlow();
-            }
 
             // Header scroll state. Three states:
             //   at top            → flat bar, no surface (sits in the hero)

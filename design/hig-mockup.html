@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>danctrl.dev — HIG mockup</title>
+<style>
+/* Tokens: Apple HIG system colors (adaptive), type styles, 8pt grid, 44pt targets */
+:root{color-scheme:light dark;
+ --bg:#F2F2F7;--card:#fff;--label:#000;--label2:rgba(60,60,67,.6);--sep:rgba(60,60,67,.29);--fill:rgba(120,120,128,.12);
+ --blue:#0088FF;--green:#34C759;--glass:rgba(255,255,255,.55)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1C1C1E;--label:#fff;--label2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--blue:#0091FF;--green:#30D158;--glass:rgba(40,40,44,.55)}}
+html.dark{--bg:#000;--card:#1C1C1E;--label:#fff;--label2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.6);--fill:rgba(120,120,128,.24);--blue:#0091FF;--green:#30D158;--glass:rgba(40,40,44,.55);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:17px/22px -apple-system,"SF Pro Text",system-ui,sans-serif;background:var(--bg);color:var(--label);-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",monospace}
+/* Liquid Glass: only on the functional layer (nav), floating, concentric capsule */
+nav{position:sticky;top:16px;margin:16px auto 0;max-width:640px;height:56px;padding:0 8px 0 20px;display:flex;align-items:center;justify-content:space-between;
+ border-radius:28px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:0 0 0 .5px var(--sep),0 8px 24px rgba(0,0,0,.12);z-index:9}
+nav b{font:600 17px ui-monospace,"SF Mono",monospace}
+nav a{color:var(--label);text-decoration:none;font-size:15px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:44px;padding:0 20px;border-radius:22px;border:0;font:600 17px -apple-system,system-ui;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.prim{background:var(--blue);color:#fff}.sec{background:var(--fill);color:var(--blue)}
+main{max-width:640px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:72px 0 48px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--label2);background:var(--fill);padding:6px 12px;border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font:700 34px/41px -apple-system,"SF Pro Display",system-ui;letter-spacing:.37px;margin:16px 0 8px}
+.sub{color:var(--label2);font-size:17px;max-width:460px}
+.cta{display:flex;gap:12px;margin-top:24px}
+h2{font:700 22px/28px -apple-system,system-ui;margin:40px 0 12px}
+/* Grouped inset list = HIG lists, replaces heavy bordered cards */
+.group{background:var(--card);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:16px 20px;min-height:72px}
+.row+.row{border-top:.5px solid var(--sep);margin-left:20px;padding-left:0}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 15px ui-monospace,monospace;flex:none}
+.row div{flex:1}.row strong{display:block;font-weight:600}.row small{color:var(--label2);font-size:15px;line-height:20px}
+.row::after{content:"›";color:var(--label2);font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{font-size:13px;line-height:18px;background:var(--fill);color:var(--label2);padding:2px 10px;border-radius:99px}
+.feat{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px}
+.feat .cap{font-size:13px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.feat h3{font:700 28px/34px -apple-system,system-ui;margin:4px 0 8px}
+</style>
+<script>if(location.hash=="#dark")document.documentElement.classList.add("dark")</script>
+<nav><b>danctrl</b><span><a href="#">Projects</a><a href="#">Skills</a><a href="#">Contact</a></span><a class="btn prim" href="#">CV</a></nav>
+<main>
+ <section class="hero">
+  <span class="pill"><i></i>Open for opportunities</span>
+  <h1>Documenting the journey of building infrastructure</h1>
+  <p class="sub">DevOps enthusiast in Berlin, bridging technical systems with business understanding.</p>
+  <div class="cta"><a class="btn prim" href="#">About me</a><a class="btn sec" href="#">Browse projects</a></div>
+ </section>
+
+ <h2>Projects</h2>
+ <article class="feat">
+  <div class="cap">Featured</div>
+  <h3>Homelab</h3>
+  <p style="color:var(--label2)">Podman and systemd on RHEL. Traefik reverse proxy, Authentik SSO, CrowdSec.</p>
+  <div class="tags"><span>Podman</span><span>RHEL</span><span>Traefik</span></div>
+ </article>
+ <div class="group">
+  <div class="row"><span class="ico" style="background:#6155F5">dc</span><div><strong>danctrl.dev</strong><small>Astro + Tailwind on Cloudflare Pages</small></div></div>
+  <div class="row"><span class="ico" style="background:#30B0C7">HA</span><div><strong>Smart Home</strong><small>Home Assistant in KVM, 409 entities</small></div></div>
+  <div class="row"><span class="ico" style="background:#FF8D28">K</span><div><strong>Kita</strong><small>Rails app, Le Wagon final project</small></div></div>
+ </div>
+</main>
