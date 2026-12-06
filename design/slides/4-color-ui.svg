@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" fill="rgb(17,19,40)" fill-opacity="1.00"/>
+<text x="128.0" y="180.8" font-family="Nippo" font-size="96" font-weight="400" letter-spacing="-4.80" fill="rgb(213,246,254)" fill-opacity="1.00">Opacity &amp; buttons</text>
+<text x="128.0" y="256.7" font-family="Hanken Grotesk" font-size="32" font-weight="500" letter-spacing="-0.64" fill="rgb(213,246,254)" fill-opacity="0.82">Ice on Navy · opacity steps</text>
+<rect x="128.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.04"/>
+<rect x="128.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="128.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">4 %</text>
+<text x="128.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE0A</text>
+<rect x="280.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.08"/>
+<rect x="280.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="280.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">8 %</text>
+<text x="280.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE14</text>
+<rect x="432.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.12"/>
+<rect x="432.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="432.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">12 %</text>
+<text x="432.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE1F</text>
+<rect x="584.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="584.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">16 %</text>
+<text x="584.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE29</text>
+<rect x="736.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="736.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="736.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">24 %</text>
+<text x="736.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE3D</text>
+<rect x="888.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.32"/>
+<rect x="888.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="888.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">32 %</text>
+<text x="888.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE52</text>
+<rect x="1040.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.48"/>
+<rect x="1040.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1040.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">48 %</text>
+<text x="1040.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE7A</text>
+<rect x="1192.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="0.64"/>
+<rect x="1192.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1192.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">64 %</text>
+<text x="1192.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FEA3</text>
+<text x="128.0" y="515.9" font-family="Hanken Grotesk" font-size="32" font-weight="500" letter-spacing="-0.64" fill="rgb(213,246,254)" fill-opacity="0.82">Buttons · states</text>
+<text x="380.0" y="564.3" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="0.68">Default</text>
+<text x="712.0" y="564.3" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="0.68">Hover</text>
+<text x="1044.0" y="564.3" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="0.68">Pressed</text>
+<text x="1376.0" y="564.3" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="0.68">Disabled</text>
+<text x="128.0" y="630.7" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(213,246,254)" fill-opacity="0.68">Primary</text>
+<rect x="380.0" y="587.5" width="300.0" height="72.0" fill="rgb(213,246,254)" fill-opacity="1.00"/>
+<text x="477.6" y="632.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(17,19,40)" fill-opacity="1.00">Show all</text>
+<rect x="712.0" y="587.5" width="300.0" height="72.0" fill="rgb(240,252,255)" fill-opacity="1.00"/>
+<text x="809.6" y="632.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(17,19,40)" fill-opacity="1.00">Show all</text>
+<rect x="1044.0" y="587.5" width="300.0" height="72.0" fill="rgb(185,221,232)" fill-opacity="1.00"/>
+<text x="1141.6" y="632.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(17,19,40)" fill-opacity="1.00">Show all</text>
+<rect x="1376.0" y="587.5" width="300.0" height="72.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<text x="1473.6" y="632.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="0.48">Show all</text>
+<text x="128.0" y="718.7" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(213,246,254)" fill-opacity="0.68">Secondary</text>
+<rect x="380.0" y="675.5" width="300.0" height="72.0" fill="rgb(37,42,62)" fill-opacity="1.00"/>
+<text x="477.6" y="720.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="712.0" y="675.5" width="300.0" height="72.0" fill="rgb(57,65,83)" fill-opacity="1.00"/>
+<text x="809.6" y="720.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="1044.0" y="675.5" width="300.0" height="72.0" fill="rgb(27,30,51)" fill-opacity="1.00"/>
+<text x="1141.6" y="720.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="1376.0" y="675.5" width="300.0" height="72.0" fill="rgb(37,42,62)" fill-opacity="0.48"/>
+<text x="1473.6" y="720.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="0.32">Show all</text>
+<text x="128.0" y="806.7" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(213,246,254)" fill-opacity="0.68">Ghost</text>
+<rect x="380.0" y="763.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="380.0" y="833.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="381.0" y="764.5" width="298.0" height="70.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.24" stroke-width="2"/>
+<text x="477.6" y="808.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="712.0" y="763.5" width="300.0" height="72.0" fill="rgb(213,246,254)" fill-opacity="0.08"/>
+<rect x="712.0" y="763.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="712.0" y="833.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="713.0" y="764.5" width="298.0" height="70.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.24" stroke-width="2"/>
+<text x="809.6" y="808.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="1044.0" y="763.5" width="300.0" height="72.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1044.0" y="763.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="1044.0" y="833.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.24"/>
+<rect x="1045.0" y="764.5" width="298.0" height="70.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.24" stroke-width="2"/>
+<text x="1141.6" y="808.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="1.00">Show all</text>
+<rect x="1376.0" y="763.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.12"/>
+<rect x="1376.0" y="833.5" width="300.0" height="2.0" fill="rgb(213,246,254)" fill-opacity="0.12"/>
+<rect x="1377.0" y="764.5" width="298.0" height="70.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.12" stroke-width="2"/>
+<text x="1473.6" y="808.3" font-family="Hanken Grotesk" font-size="28" font-weight="500" letter-spacing="-0.14" fill="rgb(213,246,254)" fill-opacity="0.32">Show all</text>
+</svg>
