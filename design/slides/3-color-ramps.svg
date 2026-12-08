@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" fill="rgb(17,19,40)" fill-opacity="1.00"/>
+<text x="128.0" y="180.8" font-family="Nippo" font-size="96" font-weight="400" letter-spacing="-4.80" fill="rgb(213,246,254)" fill-opacity="1.00">Color tokens</text>
+<text x="128.0" y="256.7" font-family="Hanken Grotesk" font-size="32" font-weight="500" letter-spacing="-0.64" fill="rgb(213,246,254)" fill-opacity="0.82">Primary · Ice</text>
+<rect x="128.0" y="283.5" width="144.0" height="96.0" fill="rgb(240,252,255)" fill-opacity="1.00"/>
+<rect x="128.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="128.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">50</text>
+<text x="128.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#F0FCFF</text>
+<rect x="280.0" y="283.5" width="144.0" height="96.0" fill="rgb(213,246,254)" fill-opacity="1.00"/>
+<rect x="280.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="280.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">100</text>
+<text x="280.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#D5F6FE</text>
+<rect x="432.0" y="283.5" width="144.0" height="96.0" fill="rgb(185,221,232)" fill-opacity="1.00"/>
+<rect x="432.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="432.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">200</text>
+<text x="432.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#B9DDE8</text>
+<rect x="584.0" y="283.5" width="144.0" height="96.0" fill="rgb(158,197,210)" fill-opacity="1.00"/>
+<rect x="584.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="584.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">300</text>
+<text x="584.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#9EC5D2</text>
+<rect x="736.0" y="283.5" width="144.0" height="96.0" fill="rgb(129,169,182)" fill-opacity="1.00"/>
+<rect x="736.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="736.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">400</text>
+<text x="736.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#81A9B6</text>
+<rect x="888.0" y="283.5" width="144.0" height="96.0" fill="rgb(107,141,153)" fill-opacity="1.00"/>
+<rect x="888.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="888.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">500</text>
+<text x="888.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#6B8D99</text>
+<rect x="1040.0" y="283.5" width="144.0" height="96.0" fill="rgb(85,114,124)" fill-opacity="1.00"/>
+<rect x="1040.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1040.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">600</text>
+<text x="1040.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#55727C</text>
+<rect x="1192.0" y="283.5" width="144.0" height="96.0" fill="rgb(65,89,97)" fill-opacity="1.00"/>
+<rect x="1192.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1192.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">700</text>
+<text x="1192.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#415961</text>
+<rect x="1344.0" y="283.5" width="144.0" height="96.0" fill="rgb(45,64,71)" fill-opacity="1.00"/>
+<rect x="1344.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1344.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1344.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1344.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">800</text>
+<text x="1344.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#2D4047</text>
+<rect x="1496.0" y="283.5" width="144.0" height="96.0" fill="rgb(27,41,47)" fill-opacity="1.00"/>
+<rect x="1496.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1496.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1496.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1496.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">900</text>
+<text x="1496.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#1B292F</text>
+<rect x="1648.0" y="283.5" width="144.0" height="96.0" fill="rgb(10,20,24)" fill-opacity="1.00"/>
+<rect x="1648.0" y="283.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1648.0" y="378.5" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1648.5" y="284.0" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1648.0" y="409.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">950</text>
+<text x="1648.0" y="437.9" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#0A1418</text>
+<text x="128.0" y="515.9" font-family="Hanken Grotesk" font-size="32" font-weight="500" letter-spacing="-0.64" fill="rgb(213,246,254)" fill-opacity="0.82">Secondary · Navy</text>
+<rect x="128.0" y="542.7" width="144.0" height="96.0" fill="rgb(238,241,247)" fill-opacity="1.00"/>
+<rect x="128.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="128.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="128.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">50</text>
+<text x="128.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#EEF1F7</text>
+<rect x="280.0" y="542.7" width="144.0" height="96.0" fill="rgb(205,209,218)" fill-opacity="1.00"/>
+<rect x="280.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="280.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="280.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">100</text>
+<text x="280.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#CDD1DA</text>
+<rect x="432.0" y="542.7" width="144.0" height="96.0" fill="rgb(173,178,189)" fill-opacity="1.00"/>
+<rect x="432.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="432.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="432.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">200</text>
+<text x="432.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#ADB2BD</text>
+<rect x="584.0" y="542.7" width="144.0" height="96.0" fill="rgb(142,148,161)" fill-opacity="1.00"/>
+<rect x="584.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="584.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="584.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">300</text>
+<text x="584.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#8E94A1</text>
+<rect x="736.0" y="542.7" width="144.0" height="96.0" fill="rgb(112,119,134)" fill-opacity="1.00"/>
+<rect x="736.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="736.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="736.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">400</text>
+<text x="736.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#707786</text>
+<rect x="888.0" y="542.7" width="144.0" height="96.0" fill="rgb(84,91,108)" fill-opacity="1.00"/>
+<rect x="888.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="888.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="888.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">500</text>
+<text x="888.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#545B6C</text>
+<rect x="1040.0" y="542.7" width="144.0" height="96.0" fill="rgb(57,65,83)" fill-opacity="1.00"/>
+<rect x="1040.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1040.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1040.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">600</text>
+<text x="1040.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#394153</text>
+<rect x="1192.0" y="542.7" width="144.0" height="96.0" fill="rgb(37,42,62)" fill-opacity="1.00"/>
+<rect x="1192.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1192.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1192.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">700</text>
+<text x="1192.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#252A3E</text>
+<rect x="1344.0" y="542.7" width="144.0" height="96.0" fill="rgb(27,30,51)" fill-opacity="1.00"/>
+<rect x="1344.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1344.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1344.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1344.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">800</text>
+<text x="1344.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#1B1E33</text>
+<rect x="1496.0" y="542.7" width="144.0" height="96.0" fill="rgb(17,19,40)" fill-opacity="1.00"/>
+<rect x="1496.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1496.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1496.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1496.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">900</text>
+<text x="1496.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#111328</text>
+<rect x="1648.0" y="542.7" width="144.0" height="96.0" fill="rgb(6,7,13)" fill-opacity="1.00"/>
+<rect x="1648.0" y="542.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1648.0" y="637.7" width="144.0" height="1.0" fill="rgb(213,246,254)" fill-opacity="0.16"/>
+<rect x="1648.5" y="543.2" width="143.0" height="95.0" fill="none" stroke="rgb(213,246,254)" stroke-opacity="0.16" stroke-width="1"/>
+<text x="1648.0" y="668.3" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(213,246,254)" fill-opacity="1.00">950</text>
+<text x="1648.0" y="697.1" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(129,169,182)" fill-opacity="1.00">#06070D</text>
+</svg>

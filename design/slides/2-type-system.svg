@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0.0" y="0.0" width="1920.0" height="1080.0" fill="rgb(251,251,248)" fill-opacity="1.00"/>
+<text x="128.0" y="117.6" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">Type system · Nippo + Hanken Grotesk + JetBrains Mono</text>
+<rect x="128.0" y="144.8" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="252.4" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">H1 · Display</text>
+<text x="128.0" y="287.2" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">Nippo Regular · 96 px · −5 % · 100 %</text>
+<text x="792.0" y="252.6" font-family="Nippo" font-size="96" font-weight="400" letter-spacing="-4.80" fill="rgb(20,20,26)" fill-opacity="1.00">Infrastructure</text>
+<rect x="128.0" y="316.4" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="390.0" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">H2 · Subheadline</text>
+<text x="128.0" y="424.8" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">Hanken Grotesk Medium · 52 px · −3 % · 100 %</text>
+<text x="792.0" y="387.8" font-family="Hanken Grotesk" font-size="52" font-weight="500" letter-spacing="-1.56" fill="rgb(20,20,26)" fill-opacity="1.00">Self-hosted, observable</text>
+<rect x="128.0" y="454.0" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="509.6" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">H3 · Lead-in</text>
+<text x="128.0" y="544.4" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">Hanken Grotesk Medium · 32 px · −2 % · 82 %</text>
+<text x="792.0" y="507.8" font-family="Hanken Grotesk" font-size="32" font-weight="500" letter-spacing="-0.64" fill="rgb(20,20,26)" fill-opacity="0.82">Reproducible by design</text>
+<rect x="128.0" y="573.6" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="629.2" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">Body</text>
+<text x="128.0" y="664.0" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">Hanken Grotesk Regular · 28 px · 155 % · −0.5 % · 82 %</text>
+<text x="792.0" y="627.4" font-family="Hanken Grotesk" font-size="28" font-weight="400" letter-spacing="-0.14" fill="rgb(20,20,26)" fill-opacity="0.82">Automated pipelines and monitoring.</text>
+<rect x="128.0" y="693.2" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="737.8" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">Label</text>
+<text x="128.0" y="772.6" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">JetBrains Mono Regular · 24 px · sentence case · 68 %</text>
+<text x="792.0" y="737.8" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">Labels &amp; data</text>
+<rect x="128.0" y="801.8" width="1664.0" height="1.0" fill="rgb(20,20,26)" fill-opacity="0.14"/>
+<text x="128.0" y="888.4" font-family="JetBrains Mono" font-size="24" font-weight="400" letter-spacing="0.00" fill="rgb(20,20,26)" fill-opacity="0.68">Data</text>
+<text x="128.0" y="923.2" font-family="Hanken Grotesk" font-size="24" font-weight="400" letter-spacing="-0.12" fill="rgb(20,20,26)" fill-opacity="0.68">Nippo Regular · 72 px · −5 % · 100 %</text>
+<text x="792.0" y="887.8" font-family="Nippo" font-size="72" font-weight="400" letter-spacing="-3.60" fill="rgb(20,20,26)" fill-opacity="1.00">99.9%</text>
+</svg>

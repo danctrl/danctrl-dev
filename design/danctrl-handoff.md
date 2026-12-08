@@ -1,5 +1,7 @@
 # danctrl.dev rebuild: project handoff
 
+> **History.** This is the first brief, from early December 2026. The direction has changed since: see `README.md` and `concept.md` in this folder. The Figma sections named in the handover note at the end now sit on the Archive page.
+
 Quelle: Chat „Ausgefallene kostenlose Schriften“ (5. Dez 2026). Stand der Entscheidungen zum Redesign.
 
 ## Goal
@@ -60,3 +62,14 @@ WCAG 2.2 AA minimum: text contrast 4.5:1 (3:1 for large text), visible focus on 
 
 ## Open questions
 Languages, photo or mascot (keep the astronaut?), what goes in the public CV (phone, address), which employers or projects can be named, whether AI crawlers should be allowed.
+
+## Handover · 7 Dec 2026, evening (open feedback from Nastia)
+Figma file: https://www.figma.com/design/vdNVFzqe4ibgsFdTpEsEUB/Dan-Website (page Screens). Chosen direction: section "v7 · Section designs", frame "Home · Hero B · headline, full-bleed band with stats" (node 33:2978, Hanken Grotesk column) and the Home sections stacked under it. Wireframes with the UX + copy pass: section "v6 · UX + brand pass" (notes board "v6 · UX + brand notes"). v5 and v7 stay as they are; work on copies.
+
+Type system: headlines Hanken Grotesk Medium, body Hanken Grotesk Regular, tags/labels Geist Mono, logo and callouts over halftone photos Disassembler Grid. Format 1452 was rejected for tags (too quirky).
+
+Feedback to resolve next:
+1. CTAs are not punchy. "Book a free stack check" is too long: 3 words, never 5. (The v6 notes also question "stack check" as jargon for non-tech buyers.)
+2. Drop the secondary CTA "See what you'd save": it prompts nothing. If a second button isn't needed, don't have one.
+3. Too many buttons in one spot: the header button plus two hero buttons make three CTAs in the first screen. Reduce.
+4. Rethink the upper part of the hero: the grouping of eyebrow, headline, lead and buttons doesn't work yet. Nastia will do this with another agent in Dan's project.

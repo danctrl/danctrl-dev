@@ -111,6 +111,89 @@ section[id],
   --color-surface-dark: #161616; /* dark-mode raised surface */
   --color-hairline: #e5e7eb; /* light-mode 1px border */
   --color-hairline-dark: #262626; /* dark-mode 1px border */
+
+  /* ── Redesign tokens (ice on navy), synced from Figma "Dan-Website" variables.
+     Figma -> code only; edit in Figma, not here. Not wired into components yet. */
+  /* Primitives: ice */
+  --color-ice-50: #F0FCFF;
+  --color-ice-100: #D5F6FE;
+  --color-ice-200: #B9DDE8;
+  --color-ice-300: #9EC5D2;
+  --color-ice-400: #81A9B6;
+  --color-ice-500: #6B8D99;
+  --color-ice-600: #55727C;
+  --color-ice-700: #415961;
+  --color-ice-800: #2D4047;
+  --color-ice-900: #1B292F;
+  --color-ice-950: #0A1418;
+  /* Primitives: navy */
+  --color-navy-50: #EEF1F7;
+  --color-navy-100: #CDD1DA;
+  --color-navy-200: #ADB2BD;
+  --color-navy-300: #8E94A1;
+  --color-navy-400: #707786;
+  --color-navy-500: #545B6C;
+  --color-navy-600: #394153;
+  --color-navy-700: #252A3E;
+  --color-navy-800: #1B1E33;
+  --color-navy-900: #111328;
+  --color-navy-950: #06070D;
+  /* Primitives: signal */
+  --color-signal-200: #FFE0AD;
+  --color-signal-400: #FFB547;
+  --color-signal-600: #C7831A;
+  --color-signal-900: #3D2A0C;
+  /* Primitives: opacity steps (ice-100 / navy-950 overlays) */
+  --color-ice-alpha-04: #D5F6FE0A;
+  --color-ice-alpha-08: #D5F6FE14;
+  --color-ice-alpha-12: #D5F6FE1F;
+  --color-ice-alpha-16: #D5F6FE29;
+  --color-ice-alpha-24: #D5F6FE3D;
+  --color-ice-alpha-32: #D5F6FE52;
+  --color-ice-alpha-48: #D5F6FE7A;
+  --color-ice-alpha-64: #D5F6FEA3;
+  --color-shade-alpha-04: #06070D0A;
+  --color-shade-alpha-08: #06070D14;
+  --color-shade-alpha-12: #06070D1F;
+  --color-shade-alpha-16: #06070D29;
+  --color-shade-alpha-24: #06070D3D;
+  --color-shade-alpha-32: #06070D52;
+  --color-shade-alpha-48: #06070D7A;
+  --color-shade-alpha-64: #06070DA3;
+  /* Theme (mode ice-navy) */
+  --color-surface-default: var(--color-navy-900);
+  --color-surface-inset: var(--color-navy-950);
+  --color-surface-raised: var(--color-navy-800);
+  --color-surface-control: var(--color-navy-700);
+  --color-border-subtle: var(--color-navy-600);
+  --color-border-strong: var(--color-ice-400);
+  --color-focus-ring: var(--color-ice-alpha-64);
+  --color-grid-line: var(--color-navy-600);
+  --color-text-primary: var(--color-ice-100);
+  --color-text-secondary: var(--color-ice-300);
+  --color-text-muted: var(--color-ice-400);
+  --color-text-disabled: var(--color-ice-alpha-32);
+  --color-text-on-accent: var(--color-navy-900);
+  --color-text-signal: var(--color-signal-400);
+  --color-button-primary-bg: var(--color-ice-100);
+  --color-button-primary-bg-hover: var(--color-ice-50);
+  --color-button-primary-bg-pressed: var(--color-ice-200);
+  --color-button-primary-bg-disabled: var(--color-ice-alpha-24);
+  --color-button-primary-text: var(--color-navy-900);
+  --color-button-primary-text-disabled: var(--color-ice-alpha-48);
+  --color-button-secondary-bg: var(--color-navy-700);
+  --color-button-secondary-bg-hover: var(--color-navy-600);
+  --color-button-secondary-bg-pressed: var(--color-navy-800);
+  --color-button-secondary-text: var(--color-ice-100);
+  --color-button-secondary-text-disabled: var(--color-ice-alpha-32);
+  --color-button-ghost-border: var(--color-ice-alpha-24);
+  --color-button-ghost-bg-hover: var(--color-ice-alpha-08);
+  --color-button-ghost-bg-pressed: var(--color-ice-alpha-16);
+  --color-button-ghost-border-disabled: var(--color-ice-alpha-12);
+  --color-button-ghost-text: var(--color-ice-100);
+  --color-button-ghost-text-disabled: var(--color-ice-alpha-32);
+  --color-status-live: var(--color-signal-400);
+  --color-status-live-subtle: var(--color-signal-900);
 }
 
 /* Raw channels for alpha compositing. Deliberately not --color-* prefixed:
@@ -126,6 +209,70 @@ section[id],
   --accent-rgb: 5 150 105; /* #059669 */
   --accent-light-rgb: 16 185 129; /* #10b981 */
   --void-rgb: 10 10 10; /* #0a0a0a */
+}
+
+/* Redesign: non-colour tokens from Figma. Plain :root vars, not @theme, so they
+   don't override Tailwind's numeric spacing scale (p-4 etc.). */
+:root {
+  /* Foundations */
+  --space-0: 0;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+  --radius-none: 0;
+  --radius-control: 0.125rem;
+  --radius-full: 9999px;
+  --border-width: 1px;
+  /* Breakpoints (Figma has these at 1920 only) */
+  --space-2xs: 0.5rem;
+  --space-xs: 1rem;
+  --space-sm: 1.5rem;
+  --space-md: 2rem;
+  --space-lg: 3rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --section-padding-x: 8rem;
+  --section-padding-y: 10rem;
+  --button-padding-x: 2.5rem;
+  --button-padding-y: 1.25rem;
+  --grain-opacity: 0.08;
+  /* Type scale: mobile-first (390 / 1440 / 1920) */
+  --font-size-display: 2.5rem;
+  --font-size-data: 2.25rem;
+  --font-size-heading-lg: 1.75rem;
+  --font-size-heading-md: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-caption: 0.875rem;
+  --font-size-label: 0.75rem;
+}
+@media (min-width: 1440px) {
+  :root {
+    --font-size-display: 4rem;
+    --font-size-data: 3rem;
+    --font-size-heading-lg: 2.25rem;
+    --font-size-heading-md: 1.5rem;
+    --font-size-body: 1.125rem;
+    --font-size-caption: 1rem;
+    --font-size-label: 0.875rem;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --font-size-display: 6rem;
+    --font-size-data: 4.5rem;
+    --font-size-heading-lg: 3.25rem;
+    --font-size-heading-md: 2rem;
+    --font-size-body: 1.75rem;
+    --font-size-caption: 1.5rem;
+    --font-size-label: 1.5rem;
+  }
 }
 
 /* Smooth theme transitions */
