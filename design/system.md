@@ -2,7 +2,7 @@
 
 A reading aid for the Figma page "Design system · v9". Figma is the source of truth: if this file and Figma disagree, Figma wins. Values were read from the file on 8 December 2026.
 
-The tokens here are **not in the code yet**. `tokens/` and `src/styles/global.css` still hold the earlier system.
+The file holds one system only: three variable collections (Primitives, Theme, Foundations) and 13 text styles. The tokens here are **not in the code yet**. `tokens/` and `src/styles/global.css` still hold the earlier system.
 
 ## Colour
 
@@ -22,7 +22,7 @@ Two layers. Primitives are raw colours. Theme tokens say what a colour is for, a
 
 Tones of text are navy or paper at a fixed opacity (`navy-alpha/64`, `paper-alpha/72` and so on), not separate greys.
 
-### Theme tokens (collection "Theme · v9")
+### Theme tokens (collection "Theme")
 
 Names follow `role/name` and `component/variant/state`. Each variable in Figma has a description with its use and contrast ratio.
 
@@ -48,7 +48,7 @@ Names follow `role/name` and `component/variant/state`. Each variable in Figma h
 
 ## Type
 
-Three families. Text styles are named `v9/...` in Figma.
+Three families. The names below are the text style names in Figma.
 
 | Style | Font | Size / line | Tracking |
 |---|---|---|---|
@@ -98,19 +98,71 @@ Blocks are whole Home sections saved as components: Hero, Is this you, Benefits,
 - A case-study link appears only when that case exists on Work, and is named like its card.
 - Emphasis comes from the opacity steps, not from more greys.
 
-## Images
+## Images: how to make one
 
-All images are one photo of a white wall, and Dan's portrait, turned into a dense navy halftone. The files used in the designs are in `images/`. Icons are emoji shapes drawn on the same dot grid.
+Every image on the site is a photo turned into round dots on a grid (a halftone). There are two sources: one photo of Dan's wall of devices, and Dan's portrait. No stock photos, no illustrations.
+
+**The recipe used in v9**
+
+| Setting | Value |
+|---|---|
+| Photo | The white-wall photo, cropped to the part that fits the subject |
+| Palette "Navy" | Ground `#111328`, dots `#3A5A86` |
+| Dot pitch | 4 px on cards, 5 to 6 px on wide bands (at 1x) |
+| Contrast | 1.35 |
+| "Dark parts get big dots" | on |
+| Export | PNG at 2x |
+
+The portrait is the one exception: navy dots on sky (`#D6E6F5`), pitch 6, so it reads as a person and not as a dark block.
+
+**Steps**
+
+1. Open [`tools/halftone-wall.html`](tools/halftone-wall.html) in a browser. It is one file and needs no install.
+2. Pick a size (Hero band, Half, Card, Square and so on), the photo (or upload one), and zoom into the part you want.
+3. Set the palette, dot pitch and contrast as in the table.
+4. For words or numbers on the image, add a callout. They are set in the dot font, built from the same dots, and set large. Nothing small goes on top of an image.
+5. "Save PNG, 2×", or "Copy SVG for Figma" and paste it into the file.
+6. Name the file after where it goes, and put it in `images/`.
+
+**Rules**
+
+- One image idea per section.
+- Text on an image is only ever big dot type. Normal text never sits on the pattern.
+- Keep the dots crisp: export at the size you use, don't scale a PNG up.
+- Every image needs an alt text that says what the photo shows.
+
+The files used in the designs are in `images/`. Icons are emoji shapes drawn on the same dot grid.
+
+## Motion
+
+Three behaviours, each with a job. None is decoration. They are a study, not approved yet: watch the clips, or open [`motion/motion-study.html`](motion/motion-study.html) in a browser and try them.
+
+| Behaviour | Where | What happens | Timing | Clip |
+|---|---|---|---|---|
+| **The check** | Hero band, Care band, About "What I run" | When the image scrolls into view, a lime column sweeps across once and the dots come up behind it. It shows the 5-minute check. Once per page view. | 1.6 s, ease-out | [`1-check.mp4`](motion/1-check.mp4) |
+| **Look closer** | Work case images, Shop cards | The pointer works like a torch. Under it the dots take the photo's real colours and finer dots fade in, so you start to see the devices. Soft falloff, no edge. On touch it follows the finger while pressed. | Light radius 180 px, fades out in 300 ms | [`2-look-closer.mp4`](motion/2-look-closer.mp4) |
+| **404, rolled back** | 404 page only | The number shakes loose and falls apart, then the scan passes and puts every dot back. | 6 s loop, pauses off screen | [`3-404-rolled-back.mp4`](motion/3-404-rolled-back.mp4) |
+
+Interaction states of buttons, links and fields (hover, focus, pressed, error) are on the Figma board "03 · Components".
+
+**Build notes**
+
+- Plain canvas 2D, no library. About 9,000 dots per image at pitch 8.
+- One animation loop per image, stopped when the image leaves the screen.
+- With "reduce motion" set, each image shows its final frame and nothing moves. The torch stays, because it only follows the pointer.
+- The static PNG stays as the first paint and as the fallback.
 
 ## Accessibility notes
 
 - Text contrast is WCAG AA or better for every token pair listed above.
 - Focus is always visible: a 2 px ring with a 2 px gap, on buttons, links and fields.
 - Form errors are a line of text under the field, never colour alone.
-- Motion ideas exist only as a study. With "reduce motion" set, the final frame shows at once.
+- With "reduce motion" set, images show their final frame and nothing moves.
 
 ## Link previews
 
 The image a chat or social app shows when someone shares a link. One per page, 1200 × 630, in Figma on the Designs page, section "03 · Link previews". Frames are named `og · home`, `og · care` and so on, and are set up to export as PNG at 1x.
 
-Each one is the page's headline on the left, the logo above it, the address below, and that page's image on the right. For the tags: `og:title` is the page headline, `og:description` is the lead under it.
+They are posters, not page summaries: a full dot image with one big word or number in the dot font, and the small logo. Home is only the logo. The others: "handled." (Care), "one price" (Setups), "it runs." (Work), "DIY" (Shop), "hi." with the portrait (About), "15 min" on lime (Contact). Only Home and About are blue and Contact is lime; every other page is on the dark navy ground. The backgrounds are `images/og_bg_*.png`.
+
+For the tags: `og:title` is the page headline, `og:description` is the lead under it.

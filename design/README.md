@@ -34,6 +34,8 @@ Figma is the source of truth. This folder holds what can live in text or as file
 | `questions-for-dan.md` | Open questions, each with today's guess. | yes |
 | `system.md` | The v9 design system in text: tokens, type, grid, components, rules. | yes |
 | `images/` | The halftone images used in the v9 designs. | yes |
+| `tools/halftone-wall.html` | The tool that turns a photo into dots. Open it in a browser. How to use it: `system.md`, "Images". | yes |
+| `motion/` | Three short clips of how images move, the stills, and `motion-study.html` to try it yourself. | study, not approved |
 | `danctrl-handoff.md` | The first brief from early December, plus a handover note from 7 December. | history |
 | `slides/` | Four SVG slides of the first type and colour system (Nippo, Ice, Navy). | history |
 | `tokens/` | Token export from that first system. | history, see below |

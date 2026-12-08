@@ -1,6 +1,20 @@
 # The concept on one page
 
-A proposal for danctrl.dev by Nastia, 8 December 2026. Dan has not seen it yet. If the idea itself feels wrong, say so before reading anything else.
+A proposal for danctrl.dev by Nastia, 8 December 2026.
+
+## A note from Nastia
+
+Dan, this is how I see you.
+
+You are very good at what you do, and I don't think your current site shows it. It lists skills. It doesn't show what it is like to have you around when something breaks.
+
+So I did for you what I do for clients: strategy first, then design. This is my proposal for how you could present yourself. It starts from your strengths. You explain things in plain words, you only recommend what you run yourself, and people trust you quickly.
+
+The idea is that you don't have to choose. The same site can say "you can hire me for a role" and "I also run my own practice for small teams". Both come from the same person and the same work.
+
+Nothing here is decided. It is a view of you that I believe in, and I want to hear what you think. Everything else in this folder follows from it.
+
+Nastia
 
 ## A site that sells what you already do
 
@@ -10,9 +24,9 @@ A proposal for danctrl.dev by Nastia, 8 December 2026. Dan has not seen it yet. 
 | **What you sell** | Care first, setups second. Care is one flat monthly plan per team. Setups are fixed-price projects: private AI, paperless office, own cloud, office access. A small shop and home visits sit at the side. |
 | **Why you** | You run it yourself first. Open software, on servers the client owns, explained in plain words. Clients stop renting tools and always know who to message. |
 
-## It is also your portfolio
+## A role and a practice, on one site
 
-The same pages show a hiring manager how you work: Work, About, and the links to GitHub, LinkedIn and your CV. The job search stays one calm line. Clients come first.
+The site says two things at once. You can hire Dan for a role: Work, About and the links to GitHub, LinkedIn and the CV speak to a hiring manager. And Dan runs his own practice: Care and Setups speak to small teams.
 
 ## What changes against the first plan
 
